@@ -2,7 +2,7 @@
 
 `hanji-colors.sty` defines the Hanji palette as named [xcolor](https://ctan.org/pkg/xcolor) colours for LaTeX documents, in three modes: light (warm paper), dark (espresso) and print (black and white).
 
-The Hanji LaTeX article class and Beamer theme (`latex-hanji`, a separate repository) ship a copy of this file and use it for all their colours. You can also load it on its own.
+The Hanji LaTeX article class and Beamer theme ([latex-hanji](https://github.com/iParkHanji/latex-hanji), a separate repository) ship a copy of this file and use it for all their colours. You can also load it on its own.
 
 ## Files
 
