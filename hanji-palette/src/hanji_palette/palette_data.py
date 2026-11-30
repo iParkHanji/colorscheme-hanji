@@ -133,7 +133,7 @@ _light = {
         "black": "#1B1916",
         "red": "#C4181F",
         "green": "#247B2B",
-        "yellow": "#956003",  # orange: AA on ivory (4.86:1)
+        "yellow": "#956003",  # orange: AA on ivory (4.55:1)
         "blue": "#23438E",
         "magenta": "#7A4FA0",
         "cyan": "#27757D",
