@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "version": "1.0",
+  "name": "Hanji Light",
+  "description": "Hanji colorscheme \u2014 light variant",
+  "theme": {
+    "colors": {
+      "frame": [
+        252,
+        251,
+        247
+      ],
+      "frame_inactive": [
+        252,
+        251,
+        247
+      ],
+      "frame_incognito": [
+        252,
+        251,
+        247
+      ],
+      "frame_incognito_inactive": [
+        252,
+        251,
+        247
+      ],
+      "toolbar": [
+        243,
+        237,
+        223
+      ],
+      "tab_background_inactive": [
+        234,
+        226,
+        210
+      ],
+      "tab_text": [
+        27,
+        25,
+        22
+      ],
+      "bookmark_text": [
+        58,
+        55,
+        51
+      ],
+      "ntp_background": [
+        243,
+        237,
+        223
+      ],
+      "ntp_text": [
+        27,
+        25,
+        22
+      ],
+      "button_background": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "omnibox_background": [
+        229,
+        225,
+        214
+      ],
+      "omnibox_text": [
+        27,
+        25,
+        22
+      ],
+      "toolbar_button_icon": [
+        58,
+        55,
+        51
+      ],
+      "toolbar_top_separator": [
+        214,
+        210,
+        198
+      ],
+      "toolbar_bottom_separator": [
+        214,
+        210,
+        198
+      ]
+    },
+    "tints": {
+      "buttons": [
+        -1.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom"
+    }
+  }
+}

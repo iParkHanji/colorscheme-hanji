@@ -1,0 +1,32 @@
+# Hanji Light — matplotlib style
+# Install: cp to ~/.config/matplotlib/stylelib/hanji-light.mplstyle
+# Use: plt.style.use('hanji-light')
+
+axes.prop_cycle: cycler('color', ["#23438E", "#C25609", "#017939", "#C4181F", "#2D7A82", "#873D8E", "#6278AB", "#A7693E", "#517D5B", "#B75B5F", "#56898E", "#96699A"])
+axes.facecolor: "#F3EDDF"
+axes.edgecolor: "#5C5852"
+axes.labelcolor: "#1B1916"
+axes.grid: True
+
+figure.facecolor: "#F3EDDF"
+figure.edgecolor: "#F3EDDF"
+
+text.color: "#1B1916"
+
+xtick.color: "#3A3733"
+ytick.color: "#3A3733"
+
+grid.color: "#E5E1D6"
+grid.alpha: 0.8
+grid.linestyle: --
+
+legend.facecolor: "#F3EDDF"
+legend.edgecolor: "#D6D2C6"
+legend.framealpha: 0.9
+legend.labelcolor: "#1B1916"
+
+# Saved figures are transparent so they take the page colour; the colours
+# below apply with plt.savefig(..., transparent=False).
+savefig.transparent: True
+savefig.facecolor: "#F3EDDF"
+savefig.edgecolor: "#F3EDDF"

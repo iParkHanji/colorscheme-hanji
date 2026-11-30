@@ -1,0 +1,23 @@
+{
+  "name": "Hanji Light",
+  "black": "#1B1916",
+  "red": "#C4181F",
+  "green": "#247B2B",
+  "yellow": "#956003",
+  "blue": "#23438E",
+  "purple": "#7A4FA0",
+  "cyan": "#27757D",
+  "white": "#E5E1D6",
+  "brightBlack": "#6E6A63",
+  "brightRed": "#D4252C",
+  "brightGreen": "#43AD49",
+  "brightYellow": "#FEA413",
+  "brightBlue": "#2E55B0",
+  "brightPurple": "#9B6ABF",
+  "brightCyan": "#3A9BA5",
+  "brightWhite": "#F3EDDF",
+  "foreground": "#1B1916",
+  "background": "#F3EDDF",
+  "selectionBackground": "#D6E3F3",
+  "cursorColor": "#1B1916"
+}

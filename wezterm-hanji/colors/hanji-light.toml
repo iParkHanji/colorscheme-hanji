@@ -1,0 +1,32 @@
+[colors]
+background = "#F3EDDF"
+foreground = "#1B1916"
+cursor_bg = "#1B1916"
+cursor_fg = "#F3EDDF"
+cursor_border = "#1B1916"
+selection_fg = "#1B1916"
+selection_bg = "#D6E3F3"
+scrollbar_thumb = "#C7C2B6"
+split = "#D6D2C6"
+
+ansi = ["#1B1916", "#C4181F", "#247B2B", "#956003", "#23438E", "#7A4FA0", "#27757D", "#E5E1D6"]
+brights = ["#6E6A63", "#D4252C", "#43AD49", "#FEA413", "#2E55B0", "#9B6ABF", "#3A9BA5", "#F3EDDF"]
+
+[colors.tab_bar]
+background = "#E5E1D6"
+
+[colors.tab_bar.active_tab]
+bg_color = "#23438E"
+fg_color = "#F3EDDF"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#F3EDDF"
+fg_color = "#5C5852"
+
+[colors.tab_bar.new_tab]
+bg_color = "#F3EDDF"
+fg_color = "#5C5852"
+
+[metadata]
+name = "hanji-light"
+author = "Kay Park"

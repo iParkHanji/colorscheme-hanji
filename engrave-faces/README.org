@@ -1,0 +1,74 @@
+#+title: Engrave Faces
+#+author: tecosaur
+
+#+html: <p><a href="http://elpa.gnu.org/packages/engrave-faces.html"><img alt="GNU ELPA" src="https://elpa.gnu.org/packages/engrave-faces.svg"/></a>
+#+html: <img src="https://img.shields.io/badge/stage-%CE%B2,%20refinement-orange?style=flat-square">
+#+html: <a href="http://elpa.gnu.org/devel/engrave-faces.html"><img alt="GNU-devel ELPA" src="https://elpa.gnu.org/devel/engrave-faces.svg"/></a></p>
+
+There are some great packages for Exporting buffers to particular formats, but
+each one seems to reinvent the core mechanism of processing the font-lock in a
+buffer such that it can be exported to a particular format.
+
+This package aims to produce a versatile generic core which can process a
+fontified buffer and elegantly pass the data to any number of backends which can
+deal with specific output formats.
+
+This is very much a work in progress, a rough plan can be seen below.
+I fully expect some important items to have been forgotten.
+
+*Font lock processing*
+- [X] Single faces
+- [X] Merge multiple faces
+- [ ] Process overlays
+
+*Included backends*
+- [X] LaTeX
+- [X] HTML
+- [X] ANSI
+
+* Fork changes
+
+Changes made in 2026 in this fork, relative to upstream [[https://github.com/tecosaur/engrave-faces][tecosaur/engrave-faces]] 0.3.1:
+
+- Hex colour validation before =\colorbox= / =\textcolor= in the LaTeX backend
+  (=engrave-faces-latex.el=; proposed upstream as PR #22, not merged)
+- The misspelled =:foregroun= keyword on three bright ANSI faces corrected
+- =hanji-dark= and =hanji-light= preset themes derived from the Hanji palette
+  (=engrave-faces.el=), checked against it by =hanji-palette/tests/test_engrave_presets.py=
+
+The fork keeps the upstream package and feature name =engrave-faces=, so it
+shadows the GNU ELPA package when both are on the load path. Load only one.
+
+* Using the Hanji presets
+
+The presets are entries in =engrave-faces-themes=, next to the upstream
+=default= preset: =hanji-dark= (espresso =#1E1C1A= background) and
+=hanji-light= (warm paper =#F3EDDF=).
+
+1. Put this folder on the load path instead of the GNU ELPA package:
+   #+begin_src emacs-lisp
+   (add-to-list 'load-path "/path/to/colorscheme-hanji/engrave-faces")
+   (require 'engrave-faces)
+   #+end_src
+2. For Org LaTeX export, use the engraved code backend and pick a preset:
+   #+begin_src emacs-lisp
+   (setq org-latex-src-block-backend 'engraved
+         org-latex-engraved-theme 'hanji-light)
+   #+end_src
+   A single document can choose its own with =#+latex_engraved_theme: hanji-dark=.
+3. Outside Org, pass the preset name wherever Engrave Faces takes a theme, for
+   example =(engrave-faces-use-theme 'hanji-dark)=.
+
+Checked with Emacs 31.1: with this folder on the load path, =engrave-faces-themes=
+lists =default=, =hanji-dark= and =hanji-light=, and =hanji-dark= has the
+=#1E1C1A= background.
+
+* License
+
+GPL-3.0-or-later, as upstream. See [[file:LICENCE][LICENCE]]. The MIT license of the rest of
+the Hanji suite does not apply to these files.
+
+* Related
+
+- [[https://github.com/iParkHanji/colorscheme-hanji/tree/main/hanji-palette][hanji-palette]] — single source of truth for all Hanji themes
+- [[https://github.com/iParkHanji/colorscheme-hanji/tree/main/emacs-hanji][emacs-hanji]] — Emacs theme whose face values feed these presets

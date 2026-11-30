@@ -1,0 +1,32 @@
+diff --git a/stats/smooth.py b/stats/smooth.py
+index 3c1e2a7..9b4d6f0 100644
+--- a/stats/smooth.py
++++ b/stats/smooth.py
+@@ -1,12 +1,22 @@
+ """Small smoothing helpers for a list of numbers."""
+ 
++from collections import deque
++
+ 
+-def moving_average(values, window=3):
+-    result = []
+-    for i in range(len(values) - window + 1):
+-        result.append(sum(values[i:i + window]) / window)
+-    return result
++def moving_average(values: list[float], window: int = 3) -> list[float]:
++    """Average each run of `window` values; return [] if there are too few."""
++    if window < 1:
++        raise ValueError(f"window must be at least 1, got {window}")
++    recent, total, result = deque(), 0.0, []
++    for value in values:
++        recent.append(value)
++        total += value
++        if len(recent) > window:
++            total -= recent.popleft()
++        if len(recent) == window:
++            result.append(total / window)
++    return result
+ 
+ 
+ def clamp(value, low, high):
+     return max(low, min(value, high))

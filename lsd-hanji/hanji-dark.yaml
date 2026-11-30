@@ -1,0 +1,33 @@
+# Hanji Dark — lsd color theme
+# Place in ~/.config/lsd/colors.yaml
+
+user: 79
+group: 222
+
+permission:
+  read: 79
+  write: 222
+  exec: 210
+  exec-sticky: 140
+  no-access: 102
+
+date:
+  hour-old: 73
+  day-old: 181
+  older: 145
+
+size:
+  none: 102
+  small: 79
+  medium: 222
+  large: 210
+
+inode:
+  valid: 181
+  invalid: 102
+
+links:
+  valid: 181
+  invalid: 102
+
+tree-edge: 59

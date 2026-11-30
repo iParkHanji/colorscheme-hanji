@@ -1,0 +1,4 @@
+# Hanji Light — Slack sidebar theme
+# Paste into Slack → Preferences → Themes → Custom
+# Column BG, Menu BG Hover, Active Item, Active Item Text, Hover Item, Text Color, Active Presence, Mention Badge
+FCFBF7,D6D2C6,23438E,1B1916,E5E1D6,3A3733,247B2B,C4181F
