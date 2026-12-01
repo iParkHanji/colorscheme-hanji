@@ -1,5 +1,14 @@
 from pathlib import Path
 
+# Tools with their own repository, checked out next to this one rather than inside it.
+OWN_REPOSITORY = {"emacs-hanji"}
+
+
+def tool_dir(output_dir: Path, repo_name: str) -> Path:
+    """The folder that holds a tool's files: inside output_dir, or beside it for a tool
+    with its own repository."""
+    return (output_dir.parent if repo_name in OWN_REPOSITORY else output_dir) / repo_name
+
 
 def generate_all(palette: dict, output_dir: Path):
     from .bat import generate_bat
@@ -135,7 +144,10 @@ def generate_all(palette: dict, output_dir: Path):
     }
 
     for repo_name, files in generators.items():
-        repo_dir = output_dir / repo_name
+        repo_dir = tool_dir(output_dir, repo_name)
+        if repo_name in OWN_REPOSITORY and not repo_dir.is_dir():
+            print(f"  Skipped {repo_name}: no checkout at {repo_dir}")
+            continue
         repo_dir.mkdir(parents=True, exist_ok=True)
         for filename, gen_func in files:
             path = repo_dir / filename

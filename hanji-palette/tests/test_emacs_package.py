@@ -1,4 +1,9 @@
-"""emacs-hanji passes the package checks MELPA runs (package-lint)."""
+"""The Emacs package, hanji-themes, and the package checks MELPA runs (package-lint).
+
+The package lives in its own repository, emacs-hanji. `generate` writes the two
+theme files into a checkout of it next to this repository; hanji-themes.el and
+the test there are hand-written. Checks that read that checkout skip without it.
+"""
 import re
 from pathlib import Path
 
@@ -7,39 +12,101 @@ import pytest
 from hanji_palette.generators.emacs import generate_emacs_theme
 from hanji_palette.palette import load_palette
 
-ROOT = Path(__file__).resolve().parents[2] / "emacs-hanji"
+EMACS = Path(__file__).resolve().parents[3] / "emacs-hanji"
+needs_checkout = pytest.mark.skipif(not (EMACS / "hanji-themes.el").exists(),
+                                    reason=f"no emacs-hanji checkout at {EMACS}")
+URL = ";; URL: https://github.com/iParkHanji/emacs-hanji\n"
+DEFS = r"^\((?:defvar|defcustom|defconst|defun|defgroup) (\S+)"
 
 
-def _texts():
+def _themes():
     palette = load_palette()
-    yield pytest.param((ROOT / "hanji-themes.el").read_text(), id="hanji-themes.el")
-    for theme in ("dark", "light"):
-        yield pytest.param(generate_emacs_theme(palette, theme), id=f"hanji-{theme}-theme.el")
+    return [pytest.param(m, generate_emacs_theme(palette, m), id=m) for m in ("dark", "light")]
 
 
-@pytest.mark.parametrize("text", list(_texts()))
-def test_emacs_definitions_use_package_prefix(text):
-    """Every name a file defines starts with the package name, hanji-themes."""
-    names = re.findall(r"^\((?:defvar|defcustom|defconst|defun|defgroup) (\S+)", text, re.M)
+def _package():
+    return (EMACS / "hanji-themes.el").read_text()
+
+
+@pytest.mark.parametrize("theme,text", _themes())
+def test_emacs_theme_files_pass_package_lint_rules(theme, text):
+    """Prefixed names, a provide form, and the package URL in every theme file."""
+    names = re.findall(DEFS, text, re.M)
     assert names
     assert [n for n in names if not n.startswith("hanji-themes")] == []
-
-
-@pytest.mark.parametrize("theme", ["dark", "light"])
-def test_emacs_theme_file_provides_its_feature(theme):
-    """package-lint wants a provide form in every file of the package, theme files included."""
-    text = generate_emacs_theme(load_palette(), theme)
     assert f"(provide 'hanji-{theme}-theme)" in text
+    assert URL in text
 
 
-def test_emacs_package_summary_does_not_repeat_emacs():
-    """package-lint: naming Emacs in an Emacs package summary is redundant."""
-    first = (ROOT / "hanji-themes.el").read_text().splitlines()[0]
-    summary = first.split("---", 1)[1].split("-*-", 1)[0]
-    assert "Emacs" not in summary
+@needs_checkout
+def test_emacs_package_file_passes_package_lint_rules():
+    text = _package()
+    names = re.findall(DEFS, text, re.M)
+    assert names
+    assert [n for n in names if not n.startswith("hanji-themes")] == []
+    assert URL in text
+    summary = text.splitlines()[0].split("---", 1)[1].split("-*-", 1)[0]
+    assert "Emacs" not in summary  # package-lint: redundant in an Emacs package summary
 
 
-@pytest.mark.parametrize("text", list(_texts()))
-def test_emacs_files_point_at_the_package_repository(text):
-    """Package archives build from iParkHanji/emacs-hanji, so each file's URL header names it."""
-    assert ";; URL: https://github.com/iParkHanji/emacs-hanji\n" in text
+@needs_checkout
+@pytest.mark.parametrize("theme,text", _themes())
+def test_emacs_checkout_holds_the_generated_themes(theme, text):
+    """The committed theme files are the generator's output; run `manage.sh generate` after a change."""
+    assert (EMACS / f"hanji-{theme}-theme.el").read_text() == text
+
+
+@needs_checkout
+def test_emacs_package_declares_modus_dependency():
+    """modus-themes-generate-palette arrived in Modus Themes 5.2.0 (bundled with Emacs 31)."""
+    header = _package().split(";;; Code:")[0]
+    assert '(modus-themes "5.2.0")' in header
+    assert "built-in since Emacs 28" not in header
+    for _, text in (p.values for p in _themes()):
+        first = text.splitlines()[0]
+        assert "derivative" not in first and "built on Modus Themes" in first
+
+
+@needs_checkout
+def test_emacs_package_defines_only_options_it_uses():
+    """Every option, constant and helper in hanji-themes.el is read by live code."""
+    def top_forms(text):
+        code = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith(";"))
+        return [f for f in re.split(r"\n(?=\()", code) if f.startswith("(")]
+
+    package = top_forms(_package())
+    themes = [f for p in EMACS.glob("hanji-*-theme.el") for f in top_forms(p.read_text())]
+    pattern = r"^\((?:defcustom|defconst|defvar|defun) (\S+)"
+    defs = {m.group(1): form for form in package if (m := re.match(pattern, form))}
+    # Interactive commands are entry points for users, not helpers.
+    live = {n for n, form in defs.items() if "(interactive" in form}
+    dead = set()
+    while True:
+        new = {n for n in defs if n not in dead | live and not any(
+            re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", form)
+            for form in [f for f in package if f is not defs[n] and
+                         not any(f is defs[d] for d in dead)] + themes)}
+        if not new:
+            break
+        dead |= new
+    assert sorted(dead) == []
+
+
+@needs_checkout
+def test_emacs_files_carry_licence_lines():
+    """Each Emacs Lisp file says who holds the copyright and which licence applies."""
+    texts = [text for _, text in (p.values for p in _themes())]
+    texts += [_package(), (EMACS / "tests" / "hanji-theme-test.el").read_text()]
+    for text in texts:
+        head = "\n".join(text.splitlines()[:8])
+        assert ";; Copyright (C) 2026 Kay Park" in head
+        assert ";; SPDX-License-Identifier: MIT" in head
+
+
+@needs_checkout
+def test_emacs_checkout_never_says_brand():
+    """The source colours are called dyes in the Emacs repository too."""
+    hits = [str(f.relative_to(EMACS)) for f in EMACS.rglob("*")
+            if f.is_file() and ".git" not in f.parts
+            and re.search(r"(?<![a-z])brand", f.read_text(errors="ignore"), re.I)]
+    assert hits == []

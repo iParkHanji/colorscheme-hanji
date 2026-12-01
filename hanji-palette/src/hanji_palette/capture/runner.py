@@ -19,6 +19,7 @@ FONT_FAMILY = "JetBrains Mono,DejaVu Sans Mono,Menlo,Symbols Nerd Font Mono,mono
 
 # Paths typed into the VHS shell; ~ keeps personal paths out of committed tapes.
 COLORSCHEME = "~/workspace/colorscheme-hanji"
+EMACS_HANJI = "~/workspace/emacs-hanji"  # the Emacs themes' own repository
 SAMPLES_DIR = f"{COLORSCHEME}/hanji-palette/captures/samples"
 DEMO_DIR = "~/hanji-demo/project"  # created by captures/setup-demo.sh
 CAPTURE_ENV = f"{COLORSCHEME}/hanji-palette/captures/capture-env.sh"

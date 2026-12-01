@@ -1,6 +1,6 @@
 from pathlib import Path
 from ..runner import (TapeBuilder, register_tape, vhs_theme_for,
-                      COLORSCHEME, DEMO_DIR, SAMPLES_DIR)
+                      DEMO_DIR, EMACS_HANJI, SAMPLES_DIR)
 
 
 @register_tape("emacs")
@@ -11,10 +11,10 @@ def emacs_tape(theme: str, output_dir: Path) -> str:
     # -Q: built-in modus-themes sits in etc/themes (not on load-path), and
     # load-theme searches custom-theme-load-path, so add both directories.
     tb.type(
-        f"emacs -nw -Q -L {COLORSCHEME}/emacs-hanji "
+        f"emacs -nw -Q -L {EMACS_HANJI} "
         f"--eval '(add-to-list (quote load-path) (expand-file-name \"themes\" data-directory))' "
         f"--eval '(add-to-list (quote custom-theme-load-path) "
-        f"(expand-file-name \"{COLORSCHEME}/emacs-hanji\"))' "
+        f"(expand-file-name \"{EMACS_HANJI}\"))' "
         f"--eval '(load-theme (quote hanji-{theme}) t)' showcase.py"
     )
     tb.enter()

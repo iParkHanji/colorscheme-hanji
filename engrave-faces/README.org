@@ -71,4 +71,4 @@ the Hanji suite does not apply to these files.
 * Related
 
 - [[https://github.com/iParkHanji/colorscheme-hanji/tree/main/hanji-palette][hanji-palette]] — single source of truth for all Hanji themes
-- [[https://github.com/iParkHanji/colorscheme-hanji/tree/main/emacs-hanji][emacs-hanji]] — Emacs theme whose face values feed these presets
+- [[https://github.com/iParkHanji/emacs-hanji][emacs-hanji]] — Emacs theme whose face values feed these presets

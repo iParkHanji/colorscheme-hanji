@@ -536,11 +536,39 @@ def test_generate_all_writes_latex(tmp_path):
     assert (tmp_path / "latex-hanji" / "hanji-colors.sty").read_text().startswith("% Generated")
 
 
+def test_generate_all_writes_emacs_themes_into_their_own_checkout(tmp_path):
+    """The Emacs themes live in the emacs-hanji repository, checked out next to this one."""
+    from hanji_palette.generators import generate_all
+    suite, emacs = tmp_path / "colorscheme-hanji", tmp_path / "emacs-hanji"
+    suite.mkdir()
+    emacs.mkdir()
+    generate_all(load_palette(), suite)
+    for theme in ("dark", "light"):
+        text = (emacs / f"hanji-{theme}-theme.el").read_text()
+        assert text.startswith(f";;; hanji-{theme}-theme.el")
+    assert not (suite / "emacs-hanji").exists()
+
+
+def test_generate_all_skips_emacs_without_a_checkout(tmp_path, capsys):
+    """With no emacs-hanji checkout next to this one, generate says so and creates nothing."""
+    from hanji_palette.generators import generate_all
+    suite = tmp_path / "colorscheme-hanji"
+    suite.mkdir()
+    generate_all(load_palette(), suite)
+    assert not (tmp_path / "emacs-hanji").exists()
+    assert not (suite / "emacs-hanji").exists()
+    assert f"Skipped emacs-hanji: no checkout at {tmp_path / 'emacs-hanji'}" in capsys.readouterr().out
+
+
 def test_generated_files_never_say_brand(tmp_path):
     """The source colours are called dyes; no generated theme names a brand."""
     import re
     from hanji_palette.generators import generate_all
-    generate_all(load_palette(), tmp_path)
+    suite = tmp_path / "colorscheme-hanji"
+    suite.mkdir()
+    (tmp_path / "emacs-hanji").mkdir()
+    generate_all(load_palette(), suite)
+    assert (tmp_path / "emacs-hanji" / "hanji-dark-theme.el").exists()
     hits = [str(f.relative_to(tmp_path)) for f in tmp_path.rglob("*")
             if f.is_file() and re.search(r"(?<![a-z])brand", f.read_text(errors="ignore"), re.I)]
     assert hits == []

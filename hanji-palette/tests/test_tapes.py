@@ -179,8 +179,10 @@ def test_nvim_tape_ignores_user_config():
 
 
 def test_emacs_tape_puts_theme_dir_on_load_path():
+    """The Emacs themes live in their own checkout, ~/workspace/emacs-hanji."""
     tape = generate_tape("emacs", "light", Path("docs"))
-    assert "-L ~/workspace/colorscheme-hanji/emacs-hanji" in tape
+    assert "-L ~/workspace/emacs-hanji " in tape
+    assert "colorscheme-hanji/emacs-hanji" not in tape
 
 
 def test_tmux_tape_is_isolated_and_truecolor():

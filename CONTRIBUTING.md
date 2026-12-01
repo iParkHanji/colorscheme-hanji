@@ -43,13 +43,12 @@ It requires ggplot2. The fuller R suite additionally needs testthat:
 R CMD INSTALL gghanji && Rscript -e 'testthat::test_dir("gghanji/tests/testthat")'
 ```
 
-The Emacs check needs Modus Themes and markdown-mode on the load path:
-
-```sh
-emacs --batch -Q -L /path/to/modus-themes -L /path/to/markdown-mode -L emacs-hanji \
-  --eval "(add-to-list 'custom-theme-load-path (expand-file-name \"emacs-hanji\"))" \
-  -l emacs-hanji/tests/hanji-theme-test.el -f ert-run-tests-batch-and-exit
-```
+The Emacs themes live in their own repository,
+[emacs-hanji](https://github.com/iParkHanji/emacs-hanji). `generate` writes its
+two theme files into a checkout of it next to this one (`../emacs-hanji`), and
+skips them with a notice when there is none; the hanji-palette tests that read
+that checkout skip as well. Commit the regenerated files in emacs-hanji and run
+its checks there (see its CONTRIBUTING.md).
 
 ## Visual examples
 

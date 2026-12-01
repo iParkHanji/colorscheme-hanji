@@ -92,9 +92,15 @@ def cmd_capture(args):
 
     themes = [args.theme] if args.theme else ["dark", "light"]
 
+    from .generators import OWN_REPOSITORY, tool_dir
+
     for tool in vhs_tools:
         repo_name = f"{tool}-hanji"
-        docs_dir = output_dir / repo_name / "docs"
+        repo_dir = tool_dir(output_dir, repo_name)
+        if repo_name in OWN_REPOSITORY and not repo_dir.is_dir():
+            print(f"  Skipped {repo_name}: no checkout at {repo_dir}")
+            continue
+        docs_dir = repo_dir / "docs"
         docs_dir.mkdir(parents=True, exist_ok=True)
 
         for theme in themes:
