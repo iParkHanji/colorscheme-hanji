@@ -1,9 +1,9 @@
-;;; hanji-themes.el --- Hanji colorscheme for Emacs -*- lexical-binding: t; -*-
+;;; hanji-themes.el --- Warm paper-and-ink themes, built on Modus Themes -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2026 Kay Park
 ;; SPDX-License-Identifier: MIT
 ;; Author: Kay Park
-;; URL: https://github.com/iParkHanji/colorscheme-hanji/tree/main/emacs-hanji
+;; URL: https://github.com/iParkHanji/emacs-hanji
 ;; Version: 2.0.0
 ;; Package-Requires: ((emacs "28.1") (modus-themes "5.2.0"))
 ;; Keywords: faces, theme
@@ -43,6 +43,13 @@
          (next (if (eq current (car pair)) (cadr pair) (car pair))))
     (mapc #'disable-theme custom-enabled-themes)
     (load-theme next :no-confirm)))
+
+;; package.el puts this directory on `load-path' only; `load-theme'
+;; searches `custom-theme-load-path'.
+;;;###autoload
+(when load-file-name
+  (add-to-list 'custom-theme-load-path
+               (file-name-as-directory (file-name-directory load-file-name))))
 
 (provide 'hanji-themes)
 ;;; hanji-themes.el ends here

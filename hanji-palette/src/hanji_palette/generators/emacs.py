@@ -146,7 +146,7 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
 ;; Copyright (C) 2026 Kay Park
 ;; SPDX-License-Identifier: MIT
 ;; Author: Kay Park
-;; URL: https://github.com/iParkHanji/colorscheme-hanji/tree/main/emacs-hanji
+;; URL: https://github.com/iParkHanji/emacs-hanji
 
 ;;; Commentary:
 
@@ -160,7 +160,7 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
 
 ;;; Layer 1: Core palette (named colors)
 
-(defvar hanji-{name}-palette
+(defvar hanji-themes-{name}-palette
   (modus-themes-generate-palette
    '(;; Backgrounds
      (bg-main  "{t["bg"]}")
@@ -227,12 +227,12 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
 
 ;;; Layer 2: User palette (empty, for user overrides)
 
-(defvar hanji-{name}-palette-user nil
+(defvar hanji-themes-{name}-palette-user nil
   "User overrides for `hanji-{name}' palette.")
 
 ;;; Layer 3: Semantic overrides (mappings)
 
-(defvar hanji-{name}-palette-overrides
+(defvar hanji-themes-{name}-palette-overrides
   `(;; Syntax
     (keyword {keyword_mapping})
     (builtin blue-warmer)
@@ -305,10 +305,11 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
   'hanji
   "{desc}"
   '{name}
-  'hanji-{name}-palette
-  'hanji-{name}-palette-user
-  'hanji-{name}-palette-overrides)
+  'hanji-themes-{name}-palette
+  'hanji-themes-{name}-palette-user
+  'hanji-themes-{name}-palette-overrides)
 
 (provide-theme 'hanji-{name})
+(provide 'hanji-{name}-theme)
 ;;; hanji-{name}-theme.el ends here
 """

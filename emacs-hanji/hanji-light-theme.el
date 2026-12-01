@@ -3,7 +3,7 @@
 ;; Copyright (C) 2026 Kay Park
 ;; SPDX-License-Identifier: MIT
 ;; Author: Kay Park
-;; URL: https://github.com/iParkHanji/colorscheme-hanji/tree/main/emacs-hanji
+;; URL: https://github.com/iParkHanji/emacs-hanji
 
 ;;; Commentary:
 
@@ -17,7 +17,7 @@
 
 ;;; Layer 1: Core palette (named colors)
 
-(defvar hanji-light-palette
+(defvar hanji-themes-light-palette
   (modus-themes-generate-palette
    '(;; Backgrounds
      (bg-main  "#F3EDDF")
@@ -130,12 +130,12 @@
 
 ;;; Layer 2: User palette (empty, for user overrides)
 
-(defvar hanji-light-palette-user nil
+(defvar hanji-themes-light-palette-user nil
   "User overrides for `hanji-light' palette.")
 
 ;;; Layer 3: Semantic overrides (mappings)
 
-(defvar hanji-light-palette-overrides
+(defvar hanji-themes-light-palette-overrides
   `(;; Syntax
     (keyword blue)
     (builtin blue-warmer)
@@ -216,9 +216,10 @@
   'hanji
   "Hanji light theme — warm ivory background with the Hanji dyes."
   'light
-  'hanji-light-palette
-  'hanji-light-palette-user
-  'hanji-light-palette-overrides)
+  'hanji-themes-light-palette
+  'hanji-themes-light-palette-user
+  'hanji-themes-light-palette-overrides)
 
 (provide-theme 'hanji-light)
+(provide 'hanji-light-theme)
 ;;; hanji-light-theme.el ends here

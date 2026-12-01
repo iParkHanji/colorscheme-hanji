@@ -34,4 +34,25 @@
                (attrs (cdar (nth 3 entry))))
           (should (eq (plist-get attrs :inherit) (cdr pair))))))))
 
+(ert-deftest hanji-themes-installed-package-finds-its-themes ()
+  "After package.el activates the package, `load-theme' finds both themes.
+package.el puts the package directory on `load-path' only, so the
+package's autoloads must add it to `custom-theme-load-path'."
+  (require 'package)
+  (let ((src (file-name-directory (locate-library "hanji-themes")))
+        (dir (file-name-as-directory (make-temp-file "hanji-themes-" t)))
+        (custom-theme-load-path (list 'custom-theme-directory t))
+        (load-path load-path))
+    (unwind-protect
+        (progn
+          (dolist (file '("hanji-themes.el" "hanji-dark-theme.el" "hanji-light-theme.el"))
+            (copy-file (expand-file-name file src) dir))
+          (package-generate-autoloads "hanji-themes" dir)
+          (load (expand-file-name "hanji-themes-autoloads.el" dir) nil t)
+          (dolist (theme '("hanji-dark" "hanji-light"))
+            (let ((found (locate-file (concat theme "-theme.el") (custom-theme--load-path))))
+              (should found)
+              (should (file-equal-p (file-name-directory found) dir)))))
+      (delete-directory dir t))))
+
 (ert-run-tests-batch-and-exit)

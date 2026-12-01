@@ -16,7 +16,14 @@ Light and dark Emacs themes, `hanji-light` and `hanji-dark`, built on [Modus The
 
 ## Install
 
-Add the folder to both `load-path` and `custom-theme-load-path`, then load a theme. In `init.el`:
+On Emacs 29 or later, install it as a package from its own repository, [emacs-hanji](https://github.com/iParkHanji/emacs-hanji):
+
+    (package-vc-install "https://github.com/iParkHanji/emacs-hanji")
+    (load-theme 'hanji-dark t)
+
+An installed package needs no path setup: its autoloads add its folder to `custom-theme-load-path`.
+
+To use this folder directly instead, add it to both `load-path` and `custom-theme-load-path`, then load a theme. In `init.el`:
 
     (let ((dir "/path/to/colorscheme-hanji/emacs-hanji"))
       (add-to-list 'load-path dir)
@@ -45,7 +52,7 @@ Heading sizes, mixed fonts and other styling come from the Modus Themes options,
 - `hanji-themes.el` loads `modus-themes`, so Modus must be on `load-path` when a Hanji theme loads.
 - Code blocks in LaTeX exports can use the same colours through the `hanji-dark` and `hanji-light` presets in `engrave-faces/`.
 
-Checked with Emacs 31.1 and its bundled Modus Themes 5.2.0: both themes load in batch mode, the `use-package` form above loads `hanji-dark`, `hanji-themes-toggle` switched `hanji-light` to `hanji-dark`, and the regression test passes.
+Checked with Emacs 31.1 and its bundled Modus Themes 5.2.0: both themes load in batch mode, the `use-package` form above loads `hanji-dark`, `hanji-themes-toggle` switched `hanji-light` to `hanji-dark`, and the regression test passes. Installed with `package-install-file` into an empty package directory (package.el fetched Modus Themes 5.3.0 from GNU ELPA), `hanji-dark` loaded after `package-initialize` alone. package-lint, the byte compiler and checkdoc report nothing.
 
 To run the test (paths to Modus Themes and markdown-mode as installed on your system):
 
@@ -60,6 +67,8 @@ To run the test (paths to Modus Themes and markdown-mode as installed on your sy
     bash manage.sh generate
 
 `hanji-themes.el` and the test are hand-written and are edited directly.
+
+The emacs-hanji repository carries copies of the three `.el` files and the test, and package archives build from it. Copy changed files there as well, so the two stay the same.
 
 ## License
 
