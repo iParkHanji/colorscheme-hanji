@@ -18,7 +18,7 @@ Light and dark Emacs themes, `hanji-light` and `hanji-dark`, built on [Modus The
 
 On Emacs 29 or later, install it as a package from its own repository, [emacs-hanji](https://github.com/iParkHanji/emacs-hanji):
 
-    (package-vc-install "https://github.com/iParkHanji/emacs-hanji")
+    (package-vc-install '(hanji-themes :url "https://github.com/iParkHanji/emacs-hanji"))
     (load-theme 'hanji-dark t)
 
 An installed package needs no path setup: its autoloads add its folder to `custom-theme-load-path`.

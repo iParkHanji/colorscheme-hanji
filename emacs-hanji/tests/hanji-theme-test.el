@@ -1,4 +1,4 @@
-;;; hanji-theme-test.el --- Batch regression checks -*- lexical-binding: t; -*-
+;;; hanji-theme-test.el --- Batch regression checks -*- lexical-binding: t; no-byte-compile: t; -*-
 
 ;; Copyright (C) 2026 Kay Park
 ;; SPDX-License-Identifier: MIT
