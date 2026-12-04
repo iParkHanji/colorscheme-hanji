@@ -39,8 +39,13 @@ def generate_all(palette: dict, output_dir: Path):
     from .latex import generate_latex
     from .xcode import generate_xcode
     from .terminal import generate_terminal
+    from .colorlist import generate_colorlist
 
     generators = {
+        "colorlist-hanji": [
+            ("Hanji Dark.clr", lambda: generate_colorlist(palette, "dark")),
+            ("Hanji Light.clr", lambda: generate_colorlist(palette, "light")),
+        ],
         "xcode-hanji": [
             ("Hanji Dark.xccolortheme", lambda: generate_xcode(palette, "dark")),
             ("Hanji Light.xccolortheme", lambda: generate_xcode(palette, "light")),

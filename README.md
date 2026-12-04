@@ -35,7 +35,7 @@ Each folder has its own README with install steps.
 | Command-line tools | [bat](bat-hanji/README.md), [delta](delta-hanji/README.md), [fzf](fzf-hanji/README.md), [lazygit](lazygit-hanji/README.md), [lsd](lsd-hanji/README.md), [yazi](yazi-hanji/README.md), [VHS](vhs-hanji/README.md) |
 | Editors | [Emacs](https://github.com/iParkHanji/emacs-hanji) (own repository), [Engrave Faces](engrave-faces/README.org) (Emacs code export, GPL), [Neovim](nvim-hanji/README.md), [Xcode](xcode-hanji/README.md) |
 | Coding agents | [Claude Code](claude-code-hanji/README.md), [Claude Code status line](cc-statusline-hanji/README.md), [Pi](pi-hanji/README.md) |
-| Apps and web | [Chrome](chrome-hanji/README.md), [CSS and Safari](css-hanji/README.md), [Raycast](raycast-hanji/README.md), [Slack](slack-hanji/README.md) |
+| Apps and web | [Chrome](chrome-hanji/README.md), [CSS and Safari](css-hanji/README.md), [Raycast](raycast-hanji/README.md), [Slack](slack-hanji/README.md), [macOS colour lists](colorlist-hanji/README.md) |
 | Charts and documents | [gghanji](gghanji/README.md) (R/ggplot2), [Matplotlib](mplstyle-hanji/README.md), [LaTeX colours](latex-hanji/README.md) |
 | Source | [hanji-palette](hanji-palette/README.md): the palette and the generators for all of the above |
 
