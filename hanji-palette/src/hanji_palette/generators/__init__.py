@@ -41,8 +41,13 @@ def generate_all(palette: dict, output_dir: Path):
     from .terminal import generate_terminal
     from .colorlist import generate_colorlist
     from .office import generate_office
+    from .blender import generate_blender
 
     generators = {
+        "blender-hanji": [
+            ("Hanji_Dark.xml", lambda: generate_blender(palette, "dark")),
+            ("Hanji_Light.xml", lambda: generate_blender(palette, "light")),
+        ],
         "office-hanji": [
             ("Hanji.xml", lambda: generate_office(palette)),
         ],
