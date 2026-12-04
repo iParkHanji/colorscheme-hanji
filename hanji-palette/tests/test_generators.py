@@ -580,7 +580,7 @@ def test_committed_files_never_say_brand():
     from pathlib import Path
     root = Path(__file__).resolve().parents[2]
     files = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=root,
-                           capture_output=True, text=True, check=True).stdout.split()
+                           capture_output=True, text=True, check=True).stdout.splitlines()
     hits = [f for f in files
             if not f.startswith("hanji-palette/tests/") and not f.endswith(".lock")
             and re.search(r"(?<![a-z])brand", (root / f).read_text(errors="ignore"), re.I)]

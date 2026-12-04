@@ -37,8 +37,18 @@ def generate_all(palette: dict, output_dir: Path):
     from .tmux import generate_tmux
     from .starship import generate_starship
     from .latex import generate_latex
+    from .xcode import generate_xcode
+    from .terminal import generate_terminal
 
     generators = {
+        "xcode-hanji": [
+            ("Hanji Dark.xccolortheme", lambda: generate_xcode(palette, "dark")),
+            ("Hanji Light.xccolortheme", lambda: generate_xcode(palette, "light")),
+        ],
+        "terminal-hanji": [
+            ("Hanji Dark.terminal", lambda: generate_terminal(palette, "dark")),
+            ("Hanji Light.terminal", lambda: generate_terminal(palette, "light")),
+        ],
         "wezterm-hanji": [
             ("colors/hanji-dark.toml", lambda: generate_wezterm(palette, "dark")),
             ("colors/hanji-light.toml", lambda: generate_wezterm(palette, "light")),
