@@ -40,8 +40,12 @@ def generate_all(palette: dict, output_dir: Path):
     from .xcode import generate_xcode
     from .terminal import generate_terminal
     from .colorlist import generate_colorlist
+    from .office import generate_office
 
     generators = {
+        "office-hanji": [
+            ("Hanji.xml", lambda: generate_office(palette)),
+        ],
         "colorlist-hanji": [
             ("Hanji Dark.clr", lambda: generate_colorlist(palette, "dark")),
             ("Hanji Light.clr", lambda: generate_colorlist(palette, "light")),
