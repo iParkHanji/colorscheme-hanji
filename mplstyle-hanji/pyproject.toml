@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hanji-mplstyle"
+version = "0.1.0"
+description = "Hanji color palette for matplotlib"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Kay Park", email = "357806296+iParkHanji@users.noreply.github.com"}]
+requires-python = ">=3.9"
+dependencies = ["matplotlib>=3.5"]
+
+[project.urls]
+Homepage = "https://github.com/iParkHanji/colorscheme-hanji/tree/main/mplstyle-hanji"
+
+[tool.setuptools.package-data]
+hanji_mplstyle = ["*.mplstyle"]

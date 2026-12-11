@@ -1,0 +1,69 @@
+# Hanji Light — yazi flavor
+# Copy to ~/.config/yazi/flavors/hanji-light.yazi/flavor.toml
+
+[flavor]
+name = "hanji-light"
+author = "Kay Park"
+desc = "Hanji colorscheme — light variant"
+
+[mgr]
+cwd = { fg = "#23438E" }
+hovered = { bg = "#D6D2C6" }
+preview_hovered = { bg = "#E5E1D6" }
+find_keyword = { fg = "#247B2B", bold = true }
+find_position = { fg = "#7A4FA0", italic = true }
+marker_copied = { fg = "#247B2B", bg = "#247B2B" }
+marker_cut = { fg = "#C4181F", bg = "#C4181F" }
+marker_marked = { fg = "#23438E", bg = "#23438E" }
+marker_selected = { fg = "#956003", bg = "#956003" }
+tab_active = { fg = "#1B1916", bg = "#F3EDDF" }
+tab_inactive = { fg = "#7D7871", bg = "#EAE2D2" }
+count_copied = { fg = "#F3EDDF", bg = "#247B2B" }
+count_cut = { fg = "#F3EDDF", bg = "#C4181F" }
+count_selected = { fg = "#F3EDDF", bg = "#956003" }
+border_symbol = "|"
+border_style = { fg = "#D6D2C6" }
+
+[status]
+separator_open = ""
+separator_close = ""
+separator_style = { fg = "#D6D2C6", bg = "#D6D2C6" }
+mode_normal = { fg = "#F3EDDF", bg = "#23438E", bold = true }
+mode_select = { fg = "#F3EDDF", bg = "#247B2B", bold = true }
+mode_unset = { fg = "#F3EDDF", bg = "#7A4FA0", bold = true }
+progress_label = { fg = "#1B1916", bold = true }
+progress_normal = { fg = "#23438E", bg = "#D6D2C6" }
+progress_error = { fg = "#C4181F", bg = "#D6D2C6" }
+permissions_t = { fg = "#23438E" }
+permissions_r = { fg = "#247B2B" }
+permissions_w = { fg = "#C4181F" }
+permissions_x = { fg = "#956003" }
+permissions_s = { fg = "#7D7871" }
+
+[input]
+border = { fg = "#23438E" }
+title = { fg = "#1B1916" }
+value = { fg = "#1B1916" }
+selected = { bg = "#D6D2C6" }
+
+[select]
+border = { fg = "#23438E" }
+active = { fg = "#247B2B", bold = true }
+inactive = { fg = "#3A3733" }
+
+[which]
+cols = 3
+mask = { bg = "#E5E1D6" }
+cand = { fg = "#27757D" }
+rest = { fg = "#7D7871" }
+desc = { fg = "#3A3733" }
+separator = "  "
+separator_style = { fg = "#D6D2C6" }
+
+[completion]
+border = { fg = "#23438E" }
+active = { bg = "#D6D2C6" }
+inactive = {}
+icon_file = ""
+icon_folder = ""
+icon_command = ""

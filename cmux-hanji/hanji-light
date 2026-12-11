@@ -1,0 +1,27 @@
+# Hanji Light — cmux / Ghostty color theme
+# Place in ~/.config/ghostty/themes/hanji-light
+# Then set: theme = hanji-light
+
+background = #F3EDDF
+foreground = #1B1916
+cursor-color = #1B1916
+cursor-text = #F3EDDF
+selection-background = #D6E3F3
+selection-foreground = #1B1916
+
+palette = 0=#1B1916
+palette = 1=#C4181F
+palette = 2=#247B2B
+palette = 3=#956003
+palette = 4=#23438E
+palette = 5=#7A4FA0
+palette = 6=#27757D
+palette = 7=#E5E1D6
+palette = 8=#6E6A63
+palette = 9=#D4252C
+palette = 10=#43AD49
+palette = 11=#FEA413
+palette = 12=#2E55B0
+palette = 13=#9B6ABF
+palette = 14=#3A9BA5
+palette = 15=#F3EDDF

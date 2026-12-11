@@ -1,0 +1,123 @@
+/*
+ * Hanji Dark — Safari User Stylesheet
+ *
+ * Install:
+ *   1. Save this file to ~/.config/safari/hanji-safari-dark.css
+ *   2. Open Safari → Settings → Advanced
+ *   3. Under "Style sheet", select this file
+ *
+ * Note: Only one user stylesheet can be active at a time.
+ *
+ * Design: Without !important, these styles only apply when a page
+ * does NOT set its own styles. This avoids breaking web apps
+ * (Google, Gmail, Gemini) while theming unstyled/plain content.
+ * Only ::selection and ::-webkit-scrollbar use !important since
+ * they are cosmetic and rarely conflict.
+ */
+
+/* ── Color Scheme ──────────────────────────────────────────── */
+
+:root {
+  color-scheme: dark;
+}
+
+/* ── Body ──────────────────────────────────────────────────── */
+
+body {
+  background-color: #1E1C1A;
+  color: #DCD8D4;
+}
+
+/* ── Links ─────────────────────────────────────────────────── */
+
+a:link {
+  color: #5C8CFF;
+}
+
+a:visited {
+  color: #A274C3;
+}
+
+a:hover {
+  color: #3A9BA5;
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+
+::selection {
+  background-color: #2E4C7A !important;
+  color: #DCD8D4 !important;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 12px;
+  background-color: #161412 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #3E3A38 !important;
+  border-radius: 6px;
+  border: 2px solid #161412;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #504848 !important;
+}
+
+/* ── Form Controls ─────────────────────────────────────────── */
+
+input,
+textarea,
+select {
+  background-color: #262422;
+  color: #DCD8D4;
+  border: 1px solid #3E3A38;
+  border-radius: 4px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #5C8CFF;
+  outline: none;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  background-color: #2E2C2A;
+  color: #DCD8D4;
+  border: 1px solid #3E3A38;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  background-color: #3E3A38;
+}
+
+/* ── Code Blocks ───────────────────────────────────────────── */
+
+pre,
+code {
+  background-color: #262422;
+  color: #DCD8D4;
+  border-radius: 4px;
+}
+
+pre {
+  padding: 1em;
+  overflow-x: auto;
+}
+
+code {
+  padding: 0.2em 0.4em;
+}

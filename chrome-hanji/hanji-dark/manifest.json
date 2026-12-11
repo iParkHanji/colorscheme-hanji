@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "version": "1.0",
+  "name": "Hanji Dark",
+  "description": "Hanji colorscheme \u2014 dark variant",
+  "theme": {
+    "colors": {
+      "frame": [
+        22,
+        20,
+        18
+      ],
+      "frame_inactive": [
+        22,
+        20,
+        18
+      ],
+      "frame_incognito": [
+        22,
+        20,
+        18
+      ],
+      "frame_incognito_inactive": [
+        22,
+        20,
+        18
+      ],
+      "toolbar": [
+        30,
+        28,
+        26
+      ],
+      "tab_background_inactive": [
+        38,
+        36,
+        34
+      ],
+      "tab_text": [
+        220,
+        216,
+        212
+      ],
+      "bookmark_text": [
+        182,
+        176,
+        172
+      ],
+      "ntp_background": [
+        30,
+        28,
+        26
+      ],
+      "ntp_text": [
+        220,
+        216,
+        212
+      ],
+      "button_background": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "omnibox_background": [
+        46,
+        44,
+        42
+      ],
+      "omnibox_text": [
+        220,
+        216,
+        212
+      ],
+      "toolbar_button_icon": [
+        182,
+        176,
+        172
+      ],
+      "toolbar_top_separator": [
+        62,
+        58,
+        56
+      ],
+      "toolbar_bottom_separator": [
+        62,
+        58,
+        56
+      ]
+    },
+    "tints": {
+      "buttons": [
+        -1.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom"
+    }
+  }
+}

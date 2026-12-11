@@ -1,0 +1,24 @@
+# Hanji Light — lazygit theme
+# Copy to ~/.config/lazygit/config.yml under gui.theme
+
+gui:
+  theme:
+    activeBorderColor:
+      - "#23438E"
+      - bold
+    inactiveBorderColor:
+      - "#7D7871"
+    optionsTextColor:
+      - "#23438E"
+    selectedLineBgColor:
+      - "#D6D2C6"
+    selectedRangeBgColor:
+      - "#D6D2C6"
+    cherryPickedCommitBgColor:
+      - "#236068"
+    cherryPickedCommitFgColor:
+      - "#27757D"
+    unstagedChangesColor:
+      - "#C4181F"
+    defaultFgColor:
+      - "#1B1916"

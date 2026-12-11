@@ -1,0 +1,69 @@
+# Hanji Dark — yazi flavor
+# Copy to ~/.config/yazi/flavors/hanji-dark.yazi/flavor.toml
+
+[flavor]
+name = "hanji-dark"
+author = "Kay Park"
+desc = "Hanji colorscheme — dark variant"
+
+[mgr]
+cwd = { fg = "#5C8CFF" }
+hovered = { bg = "#3E3A38" }
+preview_hovered = { bg = "#2E2C2A" }
+find_keyword = { fg = "#3DDC84", bold = true }
+find_position = { fg = "#A274C3", italic = true }
+marker_copied = { fg = "#3DDC84", bg = "#3DDC84" }
+marker_cut = { fg = "#FF5C5C", bg = "#FF5C5C" }
+marker_marked = { fg = "#5C8CFF", bg = "#5C8CFF" }
+marker_selected = { fg = "#FEA413", bg = "#FEA413" }
+tab_active = { fg = "#DCD8D4", bg = "#1E1C1A" }
+tab_inactive = { fg = "#787068", bg = "#262422" }
+count_copied = { fg = "#1E1C1A", bg = "#3DDC84" }
+count_cut = { fg = "#1E1C1A", bg = "#FF5C5C" }
+count_selected = { fg = "#1E1C1A", bg = "#FEA413" }
+border_symbol = "|"
+border_style = { fg = "#3E3A38" }
+
+[status]
+separator_open = ""
+separator_close = ""
+separator_style = { fg = "#3E3A38", bg = "#3E3A38" }
+mode_normal = { fg = "#1E1C1A", bg = "#5C8CFF", bold = true }
+mode_select = { fg = "#1E1C1A", bg = "#3DDC84", bold = true }
+mode_unset = { fg = "#1E1C1A", bg = "#A274C3", bold = true }
+progress_label = { fg = "#DCD8D4", bold = true }
+progress_normal = { fg = "#5C8CFF", bg = "#3E3A38" }
+progress_error = { fg = "#FF5C5C", bg = "#3E3A38" }
+permissions_t = { fg = "#5C8CFF" }
+permissions_r = { fg = "#3DDC84" }
+permissions_w = { fg = "#FF5C5C" }
+permissions_x = { fg = "#FEA413" }
+permissions_s = { fg = "#787068" }
+
+[input]
+border = { fg = "#5C8CFF" }
+title = { fg = "#DCD8D4" }
+value = { fg = "#DCD8D4" }
+selected = { bg = "#3E3A38" }
+
+[select]
+border = { fg = "#5C8CFF" }
+active = { fg = "#3DDC84", bold = true }
+inactive = { fg = "#B6B0AC" }
+
+[which]
+cols = 3
+mask = { bg = "#2E2C2A" }
+cand = { fg = "#3A9BA5" }
+rest = { fg = "#787068" }
+desc = { fg = "#B6B0AC" }
+separator = "  "
+separator_style = { fg = "#3E3A38" }
+
+[completion]
+border = { fg = "#5C8CFF" }
+active = { bg = "#3E3A38" }
+inactive = {}
+icon_file = ""
+icon_folder = ""
+icon_command = ""

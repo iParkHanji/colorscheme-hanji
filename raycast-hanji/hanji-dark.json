@@ -1,0 +1,21 @@
+{
+  "name": "Hanji Dark",
+  "author": "Kay Park",
+  "authorUsername": "kay park",
+  "version": "1",
+  "appearance": "dark",
+  "colors": {
+    "background": "#1E1C1A",
+    "backgroundSecondary": "#2E2C2A",
+    "text": "#DCD8D4",
+    "selection": "#3E3A38",
+    "loader": "#5C8CFF",
+    "red": "#FF5C5C",
+    "orange": "#FEA413",
+    "yellow": "#E8C55A",
+    "green": "#3DDC84",
+    "blue": "#5C8CFF",
+    "purple": "#A274C3",
+    "magenta": "#BB8EDA"
+  }
+}

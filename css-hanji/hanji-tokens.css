@@ -1,0 +1,98 @@
+/* Hanji Design Tokens — generated, do not edit */
+
+:root {
+  /* Dyes */
+  --hanji-blue: #23438E;
+  --hanji-orange: #FEA413;
+  --hanji-red: #D4252C;
+  --hanji-green: #43AD49;
+  --hanji-gray: #A5A8AF;
+  --hanji-light-gray: #E7E6E6;
+  --hanji-dark: #1E1C1A;
+  --hanji-dark-gray: #44546A;
+
+  /* Theme (dark default) */
+  --bg-primary: #1E1C1A;
+  --bg-secondary: #262422;
+  --bg-card: #2E2C2A;
+  --bg-deep: #161412;
+  --bg-highlight: #3E3A38;
+  --bg-overlay: #504848;
+  --text-primary: #DCD8D4;
+  --text-secondary: #B6B0AC;
+  --text-muted: #787068;
+  --border-color: #3E3A38;
+  --border-subtle: rgba(62, 58, 56, 0.5);
+  --bg-glass: rgba(30, 28, 26, 0.85);
+  --selection-bg: #2E4C7A;
+  --comment: #8D847B;
+  --cursor: #DCD8D4;
+  --success: #3DDC84;
+  --error: #FF5C5C;
+  --warning: #FEA413;
+  --info: #5C8CFF;
+
+  /* Accent */
+  --accent: var(--hanji-orange);
+  --link-color: var(--accent);
+
+  /* Chart */
+  --chart-1: #5C8CFF;
+  --chart-2: #FEA413;
+  --chart-3: #3DDC84;
+  --chart-4: #A274C3;
+  --chart-5: #3A9BA5;
+  --chart-6: #FF5C5C;
+  --chart-7: #A9C2FF;
+  --chart-8: #FEC15F;
+  --chart-9: #7EE8AD;
+  --chart-10: #C6A9DA;
+  --chart-11: #63BFC8;
+  --chart-12: #FFA9A9;
+  --chart-step-0: rgba(92, 140, 255, 0.12);
+  --chart-step-1: rgba(254, 164, 19, 0.1);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-theme: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  --bg-primary: #F3EDDF;
+  --bg-secondary: #EAE2D2;
+  --bg-card: #E5E1D6;
+  --bg-deep: #FCFBF7;
+  --bg-highlight: #D6D2C6;
+  --bg-overlay: #C7C2B6;
+  --text-primary: #1B1916;
+  --text-secondary: #3A3733;
+  --text-muted: #7D7871;
+  --border-color: #D6D2C6;
+  --border-subtle: rgba(214, 210, 198, 0.5);
+  --bg-glass: rgba(243, 237, 223, 0.85);
+  --selection-bg: #D6E3F3;
+  --comment: #6E6A63;
+  --cursor: #1B1916;
+  --success: #247B2B;
+  --error: #C4181F;
+  --warning: #956003;
+  --info: #23438E;
+
+  --accent: var(--hanji-blue);
+
+  --chart-1: #23438E;
+  --chart-2: #956003;
+  --chart-3: #247B2B;
+  --chart-4: #7A4FA0;
+  --chart-5: #27757D;
+  --chart-6: #C4181F;
+  --chart-7: #3260CB;
+  --chart-8: #E09005;
+  --chart-9: #35B640;
+  --chart-10: #A07DBF;
+  --chart-11: #39ACB7;
+  --chart-12: #E84148;
+  --chart-step-0: rgba(35, 67, 142, 0.08);
+  --chart-step-1: rgba(149, 96, 3, 0.07);
+}

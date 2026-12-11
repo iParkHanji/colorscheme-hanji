@@ -1,0 +1,21 @@
+{
+  "name": "Hanji Light",
+  "author": "Kay Park",
+  "authorUsername": "kay park",
+  "version": "1",
+  "appearance": "light",
+  "colors": {
+    "background": "#F3EDDF",
+    "backgroundSecondary": "#E5E1D6",
+    "text": "#1B1916",
+    "selection": "#D6D2C6",
+    "loader": "#23438E",
+    "red": "#C4181F",
+    "orange": "#956003",
+    "yellow": "#816915",
+    "green": "#247B2B",
+    "blue": "#23438E",
+    "purple": "#7A4FA0",
+    "magenta": "#9B6ABF"
+  }
+}

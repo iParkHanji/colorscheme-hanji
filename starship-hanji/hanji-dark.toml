@@ -1,0 +1,44 @@
+# Hanji Dark palette for Starship prompt
+# Usage: merge this into ~/.config/starship.toml and set `palette = "hanji-dark"`
+
+palette = "hanji-dark"
+
+[palettes.hanji-dark]
+blue = "#5C8CFF"
+blue_dim = "#23438E"
+red = "#FF5C5C"
+green = "#3DDC84"
+orange = "#FEA413"
+magenta = "#A274C3"
+cyan = "#3A9BA5"
+yellow = "#E8C55A"
+gray = "#A5A8AF"
+muted = "#787068"
+fg = "#DCD8D4"
+bg = "#1E1C1A"
+
+[character]
+success_symbol = "[](green)"
+error_symbol = "[󰩈](red)"
+
+[directory]
+style = "blue bold"
+
+[username]
+style_user = "orange bold"
+style_root = "red bold"
+format = "[$user]($style)@"
+
+[hostname]
+ssh_only = true
+ssh_symbol = " "
+format = "[$ssh_symbol$hostname]($style) in "
+style = "green bold"
+
+[shell]
+disabled = false
+format = " [$indicator]($style) "
+style = "blue bold"
+
+[git_state]
+disabled = false
