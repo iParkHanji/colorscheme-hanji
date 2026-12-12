@@ -650,3 +650,24 @@ def test_claude_code_theme_uses_the_native_custom_theme_format():
         assert all(re.fullmatch(r"#[0-9A-F]{6}", v) for v in theme["overrides"].values())
         assert theme["overrides"]["text"] == palette[mode]["fg"]
         assert theme["overrides"]["claude"] == palette[mode]["orange"]
+
+
+def test_generate_t3code():
+    import json
+    import re
+    from hanji_palette.generators.t3code import ROLES, generate_t3code
+
+    palette = load_palette()
+    theme = json.loads(generate_t3code(palette))
+    assert theme["name"] == "Hanji"
+    assert set(theme["variants"]) == {"light", "dark"}
+    assert set(ROLES["light"]) == set(ROLES["dark"])
+    assert len(theme["variants"]["light"]) == 61
+    for mode in ("light", "dark"):
+        v = theme["variants"][mode]
+        assert all(re.fullmatch(r"#[0-9a-f]{6}", c) for c in v.values())
+        assert v["canvas"] == palette[mode]["bg"].lower()
+        assert v["text"] == palette[mode]["fg"].lower()
+    # The CSS must not load files, which T3 Code refuses.
+    assert "@import" not in theme["css"] and "url(" not in theme["css"]
+    assert len(theme["css"]) < 100_000

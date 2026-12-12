@@ -42,8 +42,12 @@ def generate_all(palette: dict, output_dir: Path):
     from .colorlist import generate_colorlist
     from .office import generate_office
     from .blender import generate_blender
+    from .t3code import generate_t3code
 
     generators = {
+        "t3code-hanji": [
+            ("hanji.json", lambda: generate_t3code(palette)),
+        ],
         "blender-hanji": [
             ("Hanji_Dark.xml", lambda: generate_blender(palette, "dark")),
             ("Hanji_Light.xml", lambda: generate_blender(palette, "light")),
