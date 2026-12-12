@@ -2,6 +2,14 @@
 
 An app theme for [T3 Code](https://github.com/pingdotgg/t3code): warm paper and amber in light mode, espresso and amber in dark mode. It colours the sidebar, toolbar, chat, composer, menus, code blocks and the built-in terminal. Panels that float over the chat use a translucent amber "glass" look. There is no blue in the panels; the accent is Hanji amber.
 
+## Preview
+
+Illustrations of the theme with made-up demo content, drawn from the colours in `hanji.json`. They are not screenshots of the app.
+
+![Hanji light in T3 Code (illustration)](images/light.png)
+
+![Hanji dark in T3 Code (illustration)](images/dark.png)
+
 ## Files
 
 - `hanji.json`: one theme file with both a light and a dark variant. T3 Code follows the appearance you choose (light, dark or system).
