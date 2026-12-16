@@ -17,3 +17,7 @@ Homepage = "https://github.com/iParkHanji/colorscheme-hanji/tree/main/mplstyle-h
 
 [tool.setuptools.package-data]
 hanji_mplstyle = ["*.mplstyle"]
+
+[tool.uv]
+# Lock only Python versions that still get fixed Pillow releases; the package itself still installs on 3.9 and 3.10.
+environments = ["python_version >= '3.11'"]
