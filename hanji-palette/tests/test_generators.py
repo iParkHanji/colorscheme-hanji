@@ -55,6 +55,57 @@ def test_delta_has_light_and_dark_features_and_leaves_git_colours_alone(tmp_path
         assert palette[mode]["blue"] in _git_config(conf, "--get", f"delta.hanji-{mode}.file-decoration-style")
     assert _git_config(conf, "--get-regexp", r"^color\.") == ""
 
+def test_delta_solid_features_paint_the_page_colour(tmp_path):
+    """The -solid features put the theme background behind text delta leaves unpainted."""
+    palette = load_palette()
+    conf = tmp_path / "hanji.gitconfig"
+    conf.write_text(generate_delta(palette))
+    for mode in ("dark", "light"):
+        bg = palette[mode]["bg"]
+        for key in ("zero-style", "file-style", "line-numbers-zero-style", "hunk-header-style"):
+            assert _git_config(conf, "--get", f"delta.hanji-{mode}-solid.{key}").endswith(f'{bg}')
+        # They are add-ons: no light/dark switch or syntax theme of their own.
+        assert _git_config(conf, "--get", f"delta.hanji-{mode}-solid.syntax-theme") == ""
+
+
+def test_delta_hanji_pager_gives_every_cell_a_background(tmp_path):
+    """The pager filter leaves no cell on the terminal's own background and pads each row."""
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    pager = Path(__file__).resolve().parents[2] / "delta-hanji" / "delta-hanji-pager"
+    if not (pager.exists() and shutil.which("bash") and shutil.which("less")):
+        import pytest
+        pytest.skip("delta-hanji-pager, bash or less not available")
+    # Plain text, a coloured word that is then reset, a 256-colour foreground whose index (49)
+    # must not be read as "default background", a wide character, and an empty row.
+    sample = "plain \x1b[1;34mblue\x1b[0m tail\n\x1b[38;5;49mgreen\x1b[0m \ud55c\n\n"
+    r = subprocess.run(
+        ["bash", str(pager)], input=sample.encode(), capture_output=True,
+        env={"PATH": __import__("os").environ["PATH"], "DELTA_HANJI_PAGE": "F3EDDF",
+             "HOME": str(tmp_path), "TERM": "dumb"},
+    )
+    assert r.returncode == 0, r.stderr
+    rows = r.stdout.decode().split("\n")[:3]
+    token = re.compile(r"\x1b\[([0-9;]*)m")
+    for row in rows:
+        painted, pos, width = False, 0, 0
+        for m in token.finditer(row):
+            text = row[pos:m.start()]
+            assert painted or not text, f"unpainted text {text!r} in {row!r}"
+            width += sum(2 if ord(c) > 0x1100 else 1 for c in text)
+            pos = m.end()
+            params = m.group(1).split(";") if m.group(1) else ["0"]
+            if params[:2] == ["48", "2"]:
+                painted = True
+            elif "0" in params[:1]:
+                painted = False
+        assert row[pos:] == ""
+        assert width == 100  # no terminal in the test, so the filter falls back to 100 columns
+
+
 def test_generate_lazygit_dark():
     palette = load_palette()
     result = generate_lazygit(palette, "dark")

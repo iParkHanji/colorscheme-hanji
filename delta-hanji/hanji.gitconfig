@@ -2,6 +2,8 @@
 # Include in ~/.gitconfig:  [include] path = /path/to/colorscheme-hanji/delta-hanji/hanji.gitconfig
 # then pick one:            [delta] features = hanji-dark   (or hanji-light)
 # The syntax themes come from bat-hanji (install those for bat first).
+# hanji-dark-solid and hanji-light-solid add the page colour behind unchanged lines,
+# numbers and headers; the delta-hanji script beside this file uses them (see README.md).
 
 [delta "hanji-dark"]
     syntax-theme = hanji-dark
@@ -36,3 +38,29 @@
     file-decoration-style = "#23438E" ul
     hunk-header-decoration-style = "#27757D" box
     hunk-header-style = file line-number "#3A3733"
+
+[delta "hanji-dark-solid"]
+    zero-style = syntax "#1E1C1A"
+    line-numbers-zero-style = "#787068" "#1E1C1A"
+    line-numbers-minus-style = "#FF5C5C" "#1E1C1A"
+    line-numbers-plus-style = "#3DDC84" "#1E1C1A"
+    line-numbers-left-style = "#787068" "#1E1C1A"
+    line-numbers-right-style = "#787068" "#1E1C1A"
+    file-style = "#DCD8D4" bold "#1E1C1A"
+    commit-style = "#DCD8D4" bold "#1E1C1A"
+    hunk-header-style = file line-number "#B6B0AC" "#1E1C1A"
+    hunk-header-file-style = "#B6B0AC" bold "#1E1C1A"
+    hunk-header-line-number-style = "#3A9BA5" "#1E1C1A"
+
+[delta "hanji-light-solid"]
+    zero-style = syntax "#F3EDDF"
+    line-numbers-zero-style = "#7D7871" "#F3EDDF"
+    line-numbers-minus-style = "#C4181F" "#F3EDDF"
+    line-numbers-plus-style = "#247B2B" "#F3EDDF"
+    line-numbers-left-style = "#7D7871" "#F3EDDF"
+    line-numbers-right-style = "#7D7871" "#F3EDDF"
+    file-style = "#1B1916" bold "#F3EDDF"
+    commit-style = "#1B1916" bold "#F3EDDF"
+    hunk-header-style = file line-number "#3A3733" "#F3EDDF"
+    hunk-header-file-style = "#3A3733" bold "#F3EDDF"
+    hunk-header-line-number-style = "#27757D" "#F3EDDF"

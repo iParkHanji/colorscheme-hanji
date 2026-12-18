@@ -46,6 +46,34 @@ def _feature(palette: dict, theme: str) -> str:
 """
 
 
+def _solid_feature(palette: dict, theme: str) -> str:
+    """One [delta "hanji-<theme>-solid"] feature block: the page colour behind everything.
+
+    delta colours only behind the text it prints, and the plain features leave
+    unchanged lines, line numbers and headers on the terminal's own background.
+    On a pane whose real colour differs from the theme (some apps draw a dark
+    pane while reporting a light one) that text cannot be read. Used on top of
+    hanji-<theme>, this feature gives each of those a background.
+    """
+    t = palette[theme]
+    sem = get_semantic_colors(palette, theme)
+    bg = t["bg"]
+    return f"""\
+[delta "hanji-{theme}-solid"]
+    zero-style = syntax "{bg}"
+    line-numbers-zero-style = "{t["fg_muted"]}" "{bg}"
+    line-numbers-minus-style = "{sem["removed"]}" "{bg}"
+    line-numbers-plus-style = "{sem["added"]}" "{bg}"
+    line-numbers-left-style = "{t["fg_muted"]}" "{bg}"
+    line-numbers-right-style = "{t["fg_muted"]}" "{bg}"
+    file-style = "{t["fg"]}" bold "{bg}"
+    commit-style = "{t["fg"]}" bold "{bg}"
+    hunk-header-style = file line-number "{t["fg_dim"]}" "{bg}"
+    hunk-header-file-style = "{t["fg_dim"]}" bold "{bg}"
+    hunk-header-line-number-style = "{t["cyan"]}" "{bg}"
+"""
+
+
 def generate_delta(palette: dict) -> str:
     """Generate a gitconfig include with hanji-dark and hanji-light delta features.
 
@@ -56,8 +84,14 @@ def generate_delta(palette: dict) -> str:
         "# Hanji — delta features (hanji-dark, hanji-light)\n"
         "# Include in ~/.gitconfig:  [include] path = /path/to/colorscheme-hanji/delta-hanji/hanji.gitconfig\n"
         "# then pick one:            [delta] features = hanji-dark   (or hanji-light)\n"
-        "# The syntax themes come from bat-hanji (install those for bat first).\n\n"
+        "# The syntax themes come from bat-hanji (install those for bat first).\n"
+        "# hanji-dark-solid and hanji-light-solid add the page colour behind unchanged lines,\n"
+        "# numbers and headers; the delta-hanji script beside this file uses them (see README.md).\n\n"
         + _feature(palette, "dark")
         + "\n"
         + _feature(palette, "light")
+        + "\n"
+        + _solid_feature(palette, "dark")
+        + "\n"
+        + _solid_feature(palette, "light")
     )

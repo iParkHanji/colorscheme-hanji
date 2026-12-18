@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# delta-hanji-pager: fill a coloured diff with one page colour, then page it with less.
+#
+# Why: delta colours only behind the text it prints, so on a pane whose real colour differs
+# from the theme, blank rows, wrap marks, box lines and the end of every row show the pane
+# through. This filter sits between delta and less: it gives every cell that has no background
+# the page colour, and pads each row to the terminal width.
+#
+# delta-hanji runs it as delta's --pager and sets DELTA_HANJI_PAGE (RRGGBB, the theme's
+# background). The less options are the ones delta itself uses, so paging behaves as before.
+set -euo pipefail
+
+page="${DELTA_HANJI_PAGE:-}"
+[[ "$page" =~ ^[0-9a-fA-F]{6}$ ]] || exec less --RAW-CONTROL-CHARS --no-init --quit-if-one-screen
+
+cols="$(stty size </dev/tty 2>/dev/null | awk '{print $2}')" || true
+export LESSHISTFILE="${LESSHISTFILE:-$HOME/.local/share/delta/lesshst}"
+export LESSCHARSET="${LESSCHARSET:-UTF-8}"
+export LESSANSIENDCHARS="${LESSANSIENDCHARS:-mK}"
+
+python3 -I -c '
+import re, sys, unicodedata
+page = sys.argv[1]
+PAGE = "\x1b[48;2;%d;%d;%dm" % tuple(int(page[i:i + 2], 16) for i in (0, 2, 4))
+RESET = "\x1b[0m"
+cols = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 100
+token = re.compile(r"(\x1b\][^\x07\x1b]*(?:\x07|\x1b\\\\)|\x1b\[[0-9;:?]*[ -/]*[@-~])")
+sgr = re.compile(r"\x1b\[([0-9;:]*)m")
+
+def resets_background(params):
+    p = params.replace(":", ";").split(";") if params else ["0"]
+    i = 0
+    while i < len(p):
+        c = p[i] or "0"
+        if c in ("38", "48"):
+            i += 3 if i + 1 < len(p) and p[i + 1] == "5" else 5
+            continue
+        if c in ("0", "49"):
+            return True
+        i += 1
+    return False
+
+def width(ch):
+    if unicodedata.combining(ch):
+        return 0
+    return 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
+
+out = sys.stdout
+for raw in sys.stdin.buffer:
+    line = raw.decode("utf-8", "replace").rstrip("\n")
+    w = 0
+    buf = [PAGE]
+    for part in token.split(line):
+        m = sgr.fullmatch(part)
+        if m:
+            buf.append(part)
+            if resets_background(m.group(1)):
+                buf.append(PAGE)
+        elif not part.startswith("\x1b"):
+            w += sum(width(c) for c in part)
+            buf.append(part)
+        else:
+            buf.append(part)
+    buf.append(RESET + PAGE + " " * max(cols - w, 0) + RESET)
+    out.write("".join(buf) + "\n")
+' "$page" "${cols:-100}" | less --RAW-CONTROL-CHARS --no-init --quit-if-one-screen

@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# delta-hanji: run delta with the Hanji feature that matches the terminal, painted solid.
+#
+# Why: one fixed feature is unreadable on the other kind of terminal, and delta colours only
+# behind the text it prints. Some apps draw a dark pane while reporting a light background, so
+# even the right feature can end up as dark text on a dark pane. This script
+#   1. asks the terminal for its background colour (OSC 11) and picks hanji-dark or hanji-light
+#      (light when there is no answer within half a second),
+#   2. adds hanji-<mode>-solid, and pages through delta-hanji-pager, which fills every
+#      remaining cell with the page colour, so the diff reads on any pane.
+#
+# Use as the pager, with hanji.gitconfig included (see README.md):
+#   [core] pager = /path/to/colorscheme-hanji/delta-hanji/delta-hanji
+# delta options after the name still work, and a --pager you pass yourself wins.
+#
+#   DELTA_HANJI=dark|light   skip the question and force one
+#   DELTA_HANJI_PAINT=0      plain hanji-<mode>: no solid feature, delta's own pager
+#   DELTA_HANJI_DEBUG=1      print what the terminal answered and what was chosen
+set -euo pipefail
+
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")")" && pwd)"
+
+# Set `detected` to "dark" or "light" for the terminal's background (left empty if it cannot be
+# told) and `reply` to the raw answer. Called without $(...) so both stay set.
+background() {
+  [[ -r /dev/tty && -w /dev/tty ]] || return 0
+  local saved r g b
+  reply="" detected=""
+  saved="$(stty -g </dev/tty 2>/dev/null)" || return 0
+  stty -echo -icanon </dev/tty 2>/dev/null || return 0
+  printf '\033]11;?\033\\' >/dev/tty
+  # The answer is ESC ] 11 ; rgb:RRRR/GGGG/BBBB ESC \ ; read up to the backslash.
+  IFS= read -r -s -d '\' -t 0.5 reply </dev/tty || true
+  stty "$saved" </dev/tty 2>/dev/null || true
+  [[ "$reply" =~ rgb:([0-9a-fA-F]+)/([0-9a-fA-F]+)/([0-9a-fA-F]+) ]] || return 0
+  r="${BASH_REMATCH[1]}" g="${BASH_REMATCH[2]}" b="${BASH_REMATCH[3]}"
+  # Scale each channel (1 to 4 hex digits) to 0-255, then weigh by perceived brightness.
+  local -i rv=$((16#$r * 255 / (16 ** ${#r} - 1)))
+  local -i gv=$((16#$g * 255 / (16 ** ${#g} - 1)))
+  local -i bv=$((16#$b * 255 / (16 ** ${#b} - 1)))
+  if (( (299 * rv + 587 * gv + 114 * bv) / 1000 < 128 )); then detected=dark; else detected=light; fi
+}
+
+reply="" detected=""
+mode="${DELTA_HANJI:-}"
+if [[ "$mode" != dark && "$mode" != light ]]; then
+  background
+  mode=light
+  [[ "$detected" == dark ]] && mode=dark
+fi
+if [[ -n "${DELTA_HANJI_DEBUG:-}" ]]; then
+  printf 'delta-hanji: mode=%s detected=%s reply=%q TERM=%s TERM_PROGRAM=%s bash=%s\n' \
+    "$mode" "${detected:-none}" "$reply" "${TERM:-}" "${TERM_PROGRAM:-}" "$BASH_VERSION" >&2
+fi
+
+args=()
+if [[ "${DELTA_HANJI_PAINT:-1}" != 0 ]]; then
+  # The page colour is the one the solid feature paints: zero-style = syntax "#RRGGBB".
+  page="$(git config -f "$here/hanji.gitconfig" --get "delta.hanji-$mode-solid.zero-style" 2>/dev/null || true)"
+  page="${page##*#}"
+  page="${page%\"}"
+fi
+if [[ "${page:-}" =~ ^[0-9a-fA-F]{6}$ ]]; then
+  export DELTA_HANJI_PAGE="$page"
+  args+=(--features="hanji-$mode hanji-$mode-solid" --pager "$here/delta-hanji-pager")
+else
+  args+=(--features="hanji-$mode")
+fi
+# T3 Code's terminal shows OSC 8 hyperlinks as raw ^[]8;;file://... text.
+if [[ "${TERM_PROGRAM:-}" == t3code ]]; then
+  args+=(--hyperlinks=false)
+fi
+
+exec delta "${args[@]}" "$@"
