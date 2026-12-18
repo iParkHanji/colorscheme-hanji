@@ -13,7 +13,7 @@ set -euo pipefail
 page="${DELTA_HANJI_PAGE:-}"
 [[ "$page" =~ ^[0-9a-fA-F]{6}$ ]] || exec less --RAW-CONTROL-CHARS --no-init --quit-if-one-screen
 
-cols="$(stty size </dev/tty 2>/dev/null | awk '{print $2}')" || true
+cols="$({ stty size </dev/tty | awk '{print $2}'; } 2>/dev/null)" || true
 export LESSHISTFILE="${LESSHISTFILE:-$HOME/.local/share/delta/lesshst}"
 export LESSCHARSET="${LESSCHARSET:-UTF-8}"
 export LESSANSIENDCHARS="${LESSANSIENDCHARS:-mK}"
@@ -45,8 +45,7 @@ def width(ch):
         return 0
     return 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
 
-out = sys.stdout
-for raw in sys.stdin.buffer:
+def paint(raw):
     line = raw.decode("utf-8", "replace").rstrip("\n")
     w = 0
     buf = [PAGE]
@@ -62,5 +61,14 @@ for raw in sys.stdin.buffer:
         else:
             buf.append(part)
     buf.append(RESET + PAGE + " " * max(cols - w, 0) + RESET)
-    out.write("".join(buf) + "\n")
+    return "".join(buf) + "\n"
+
+# Leaving less before the end of the diff closes the pipe; that is a normal way to stop.
+try:
+    for raw in sys.stdin.buffer:
+        sys.stdout.write(paint(raw))
+    sys.stdout.flush()
+except BrokenPipeError:
+    import os
+    os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
 ' "$page" "${cols:-100}" | less --RAW-CONTROL-CHARS --no-init --quit-if-one-screen
