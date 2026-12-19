@@ -6,6 +6,8 @@ tints (amber parchment in light, amber espresso in dark) chosen for this app.
 import json
 
 # role -> palette key, or a literal "#rrggbb" tint
+# errorForeground, warningForeground and updateForeground are text on the tinted
+# *Surface banners, not text on the solid colour.
 ROLES = {
     "light": {
         "canvas": "bg",
@@ -34,13 +36,13 @@ ROLES = {
         "secondaryLabel": "fg_subtle",
         "iconMuted": "#666159",
         "error": "red",
-        "errorForeground": "#fcfaf4",
+        "errorForeground": "red_dim",
         "errorSurface": "#f5e3de",
         "warning": "#8a5702",
-        "warningForeground": "#fcfaf4",
+        "warningForeground": "orange_dim",
         "warningSurface": "#f5e8cc",
         "update": "green",
-        "updateForeground": "#fcfaf4",
+        "updateForeground": "green_dim",
         "updateSurface": "#ebf3e7",
         "accentSurface": "#efe2c4",
         "accentSurfaceForeground": "#734802",
@@ -97,13 +99,13 @@ ROLES = {
         "secondaryLabel": "fg_dim",
         "iconMuted": "#aba298",
         "error": "red",
-        "errorForeground": "bg_deep",
+        "errorForeground": "red",
         "errorSurface": "#3b2422",
         "warning": "orange",
-        "warningForeground": "bg_deep",
+        "warningForeground": "orange_bright",
         "warningSurface": "#3a3020",
         "update": "green",
-        "updateForeground": "bg_deep",
+        "updateForeground": "green",
         "updateSurface": "#1f352a",
         "accentSurface": "#3d2f1a",
         "accentSurfaceForeground": "orange_bright",

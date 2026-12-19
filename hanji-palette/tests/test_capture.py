@@ -36,11 +36,11 @@ def test_generate_tape_unknown_tool():
 
 
 def test_tool_registry_has_terminal_tools():
-    """Registry contains all 13 terminal tools."""
+    """Registry contains all 12 terminal tools."""
     terminal_tools = [
         "bat", "delta", "lazygit", "fzf", "lsd", "fish",
         "kitty", "yazi", "starship", "tmux",
-        "nvim", "emacs", "wezterm",
+        "nvim", "emacs",
     ]
     for tool in terminal_tools:
         assert tool in TOOL_REGISTRY, f"{tool} not in registry"

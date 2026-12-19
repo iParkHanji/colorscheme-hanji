@@ -57,7 +57,6 @@ Checked with Rex 1.0.0: both files imported, and the colours Rex stored matched 
 
 - Theme files cannot set `theme` or `config-file`; put those in your own config.
 - Settings in your own config (for example `background`) override the theme.
-- `cmux-hanji/` holds a shorter Ghostty-format theme for cmux. Use this directory for Ghostty itself.
 
 Checked with Ghostty 1.4.0: `ghostty +validate-config` accepted `theme = light:hanji-light,dark:hanji-dark` and `theme = hanji-dark` with the files in an isolated themes directory, and `ghostty +show-config` printed the Hanji background and foreground. A theme name that does not exist is rejected, so the check does find the files.
 

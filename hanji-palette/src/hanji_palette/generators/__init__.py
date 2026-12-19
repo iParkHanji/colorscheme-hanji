@@ -29,11 +29,9 @@ def generate_all(palette: dict, output_dir: Path):
     from .emacs import generate_emacs_theme
     from .claude_code import generate_claude_code
     from .mplstyle import generate_mplstyle
-    from .cmux import generate_cmux
     from .ghostty import generate_ghostty
     from .herdr import generate_herdr
     from .pi import generate_pi
-    from .wezterm import generate_wezterm, generate_wezterm_lua
     from .tmux import generate_tmux
     from .starship import generate_starship
     from .latex import generate_latex
@@ -66,11 +64,6 @@ def generate_all(palette: dict, output_dir: Path):
         "terminal-hanji": [
             ("Hanji Dark.terminal", lambda: generate_terminal(palette, "dark")),
             ("Hanji Light.terminal", lambda: generate_terminal(palette, "light")),
-        ],
-        "wezterm-hanji": [
-            ("colors/hanji-dark.toml", lambda: generate_wezterm(palette, "dark")),
-            ("colors/hanji-light.toml", lambda: generate_wezterm(palette, "light")),
-            ("hanji.lua", lambda: generate_wezterm_lua(palette)),
         ],
         "tmux-hanji": [
             ("hanji-dark.tmux.conf", lambda: generate_tmux(palette, "dark")),
@@ -148,10 +141,6 @@ def generate_all(palette: dict, output_dir: Path):
             ("hanji-dark.mplstyle", lambda: generate_mplstyle(palette, "dark")),
             ("src/hanji_mplstyle/hanji-light.mplstyle", lambda: generate_mplstyle(palette, "light")),
             ("src/hanji_mplstyle/hanji-dark.mplstyle", lambda: generate_mplstyle(palette, "dark")),
-        ],
-        "cmux-hanji": [
-            ("hanji-dark", lambda: generate_cmux(palette, "dark")),
-            ("hanji-light", lambda: generate_cmux(palette, "light")),
         ],
         "ghostty-hanji": [
             ("hanji-dark", lambda: generate_ghostty(palette, "dark")),

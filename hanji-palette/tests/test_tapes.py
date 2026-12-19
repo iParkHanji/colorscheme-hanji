@@ -42,17 +42,10 @@ def test_lsd_tape_no_gif():
 
 def test_terminal_tapes_use_paging_never():
     """Terminal emulator tapes must use --paging=never to avoid pager errors."""
-    terminal_tools = ["cmux", "kitty", "wezterm"]
+    terminal_tools = ["kitty"]
     for tool in terminal_tools:
         tape = generate_tape(tool, "dark", Path("/tmp/test"))
         assert "--paging=never" in tape, f"{tool} tape missing --paging=never"
-
-
-def test_cmux_tape_dark():
-    tape = generate_tape("cmux", "dark", Path("/tmp/test"))
-    assert "showcase.py" in tape
-    assert "Screenshot" in tape
-    assert "--paging=never" in tape
 
 
 def _lines(tape):
@@ -73,15 +66,6 @@ def test_type_with_double_quotes_uses_backticks():
     from hanji_palette.capture.runner import TapeBuilder
     tape = TapeBuilder().type('eval "$(starship init bash)"').build()
     assert 'Type `eval "$(starship init bash)"`' in tape
-
-
-def test_wezterm_tape_is_unpaged_and_path_neutral():
-    tape = generate_tape("wezterm", "light", Path("docs"))
-    assert "--paging=never" in tape
-    assert "/Users/" not in tape and "/home/" not in tape
-    assert 'Screenshot "docs/light.png"' in tape
-    # shows the top of the sample, not the tail
-    assert "--line-range" in tape
 
 
 def test_starship_tape_starts_starship_with_theme_file():
@@ -111,7 +95,7 @@ import subprocess
 
 VHS_TOOLS = [n for n, c in TOOL_REGISTRY.items() if c["phase"] == "vhs"]
 ENV_TOOLS = ["bat", "delta", "lazygit", "fzf", "lsd", "fish", "kitty",
-             "yazi", "cmux", "nvim", "emacs", "tmux"]
+             "yazi", "nvim", "emacs", "tmux"]
 CAPTURE_ENV = Path(__file__).resolve().parents[1] / "captures" / "capture-env.sh"
 
 

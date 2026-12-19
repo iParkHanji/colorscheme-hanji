@@ -118,14 +118,12 @@ TOOL_REGISTRY: dict[str, dict] = {
     "tmux":     {"interactive": False, "phase": "vhs"},
     "nvim":     {"interactive": True,  "phase": "vhs"},
     "emacs":    {"interactive": True,  "phase": "vhs"},
-    "wezterm":  {"interactive": False, "phase": "vhs"},
     "vhs":      {"interactive": False, "phase": "config"},
     "chrome":   {"interactive": False, "phase": "browser"},
     "css":      {"interactive": False, "phase": "browser"},
     "safari":   {"interactive": False, "phase": "browser"},
     "raycast":  {"interactive": False, "phase": "gui"},
     "slack":    {"interactive": False, "phase": "gui"},
-    "cmux":     {"interactive": False, "phase": "vhs"},
 }
 
 # Maps tool name → function that builds a TapeBuilder for that tool

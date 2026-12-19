@@ -2,7 +2,7 @@
 
 
 def status_colors(palette: dict, theme: str) -> dict[str, str]:
-    """Named colours for prompts and status bars (Starship, WezTerm hanji.lua)."""
+    """Named colours for prompts and status bars (Starship)."""
     t = palette[theme]
     return {
         "blue": t["blue"],

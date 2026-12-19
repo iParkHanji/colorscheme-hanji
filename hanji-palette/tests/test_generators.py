@@ -425,21 +425,9 @@ def test_generate_herdr_fixed_light():
     assert theme["custom"]["peach"] == "#956003"  # warning tone, AA on ivory
 
 
-# ── WezTerm / tmux / Starship ───────────────────────────────
-from hanji_palette.generators.wezterm import generate_wezterm
+# ── tmux / Starship ─────────────────────────────────────────
 from hanji_palette.generators.tmux import generate_tmux
 from hanji_palette.generators.starship import generate_starship
-
-
-def test_generate_wezterm():
-    palette = load_palette()
-    for mode in ("dark", "light"):
-        cfg = tomllib.loads(generate_wezterm(palette, mode))
-        assert cfg["colors"]["background"] == palette[mode]["bg"]
-        assert cfg["colors"]["foreground"] == palette[mode]["fg"]
-        assert len(cfg["colors"]["ansi"]) == 8
-        assert len(cfg["colors"]["brights"]) == 8
-        assert cfg["metadata"]["name"] == f"hanji-{mode}"
 
 
 def test_generate_tmux():
@@ -646,20 +634,6 @@ def test_generate_mplstyle_saves_transparent_figures():
         assert "savefig.transparent: True" in generate_mplstyle(palette, theme)
 
 
-def test_wezterm_lua_tables_match_starship_palette():
-    """wezterm-hanji/hanji.lua is generated from the same status colours as Starship."""
-    import re
-    from hanji_palette.generators.wezterm import generate_wezterm_lua
-    palette = load_palette()
-    lua = generate_wezterm_lua(palette)
-    for mode in ("dark", "light"):
-        block = re.search(rf"M\.{mode} = \{{(.*?)\n\}}", lua, re.S).group(1)
-        table = dict(re.findall(r'(\w+)\s*=\s*"(#[0-9A-Fa-f]{6})"', block))
-        star = tomllib.loads(generate_starship(palette, mode))["palettes"][f"hanji-{mode}"]
-        assert table == star
-        assert table["bg"] == palette[mode]["bg"] and table["fg"] == palette[mode]["fg"]
-
-
 def test_yazi_theme_uses_mgr_section():
     """Yazi 25.2+ reads the file-manager colours from [mgr]; [manager] is ignored (26.9.1)."""
     from hanji_palette.generators.yazi import generate_yazi
@@ -722,3 +696,27 @@ def test_generate_t3code():
     # The CSS must not load files, which T3 Code refuses.
     assert "@import" not in theme["css"] and "url(" not in theme["css"]
     assert len(theme["css"]) < 100_000
+
+
+def _contrast(a, b):
+    def lum(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+    lo, hi = sorted((lum(a), lum(b)))
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def test_t3code_status_text_is_readable_on_tinted_banners():
+    """T3 Code draws *Foreground as text on *Surface and on faint tints, not on the solid colour."""
+    import json
+    from hanji_palette.generators.t3code import generate_t3code
+
+    theme = json.loads(generate_t3code(load_palette()))
+    for mode in ("light", "dark"):
+        v = theme["variants"][mode]
+        for status in ("error", "warning", "update"):
+            for background in (f"{status}Surface", "canvas", "surfaceRaised"):
+                ratio = _contrast(v[f"{status}Foreground"], v[background])
+                assert ratio >= 4.5, f"{mode} {status}Foreground on {background}: {ratio:.2f}"
