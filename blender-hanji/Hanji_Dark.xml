@@ -20,7 +20,7 @@
         axis_x="#ff5c5c"
         axis_y="#3ddc84"
         axis_z="#5c8cff"
-        axis_w="#a274c3"
+        axis_w="#b080d0"
         gizmo_hi="#dcd8d4"
         gizmo_primary="#fea413"
         gizmo_secondary="#3a9ba5"
@@ -298,7 +298,7 @@
             inner_anim_sel="#6bcf70"
             inner_key="#e8c55a"
             inner_key_sel="#f5da7f"
-            inner_driven="#a274c3"
+            inner_driven="#b080d0"
             inner_driven_sel="#bb8eda"
             inner_overridden="#3a9ba5"
             inner_overridden_sel="#5cbdc7"
@@ -360,14 +360,14 @@
             keyframe="#8a9199"
             keyframe_selected="#fea413"
             keyframe_extreme="#ff5c5c"
-            keyframe_extreme_selected="#e85b61"
+            keyframe_extreme_selected="#ff7a7e"
             keyframe_breakdown="#3a9ba5"
             keyframe_breakdown_selected="#5cbdc7"
             keyframe_jitter="#3ddc84"
             keyframe_jitter_selected="#6bcf70"
             keyframe_moving_hold="#787068"
             keyframe_moving_hold_selected="#b6b0ac"
-            keyframe_generated="#a274c3"
+            keyframe_generated="#b080d0"
             keyframe_generated_selected="#bb8eda"
             long_key="#3e3a38ff"
             long_key_selected="#2e4c7aff"
@@ -377,12 +377,12 @@
         <curves>
           <ThemeCommonCurves
             handle_free="#ff5c5c"
-            handle_sel_free="#e85b61"
+            handle_sel_free="#ff7a7e"
             handle_auto="#e8c55a"
             handle_sel_auto="#f5da7f"
             handle_vect="#3ddc84"
             handle_sel_vect="#6bcf70"
-            handle_align="#a274c3"
+            handle_align="#b080d0"
             handle_sel_align="#bb8eda"
             handle_auto_clamped="#fea413"
             handle_sel_auto_clamped="#ffbd4a"
@@ -400,7 +400,7 @@
         clipping_border_3d="#787068ff"
         wire="#8a9199"
         wire_edit="#b6b0ac"
-        gp_wire_edit="#a274c3ff"
+        gp_wire_edit="#b080d0ff"
         gp_vertex="#8a9199"
         gp_vertex_select="#fea413"
         text_grease_pencil="#dcd8d4"
@@ -409,7 +409,7 @@
         camera="#8a9199"
         empty="#8a9199"
         light="#e8c55aff"
-        speaker="#a274c3"
+        speaker="#b080d0"
         vertex="#dcd8d4"
         vertex_select="#fea413"
         edge_select="#fea413"
@@ -417,21 +417,21 @@
         face="#504848ff"
         face_select="#cc8410ff"
         face_mode_select="#fea413ff"
-        face_back="#a274c3ff"
+        face_back="#b080d0ff"
         face_front="#5c8cffff"
         bevel="#3ddc84"
         seam="#ff5c5c"
         sharp="#3a9ba5"
-        crease="#a274c3"
+        crease="#b080d0"
         freestyle="#3ddc84ff"
         extra_edge_len="#5c8cff"
         extra_edge_angle="#3a9ba5"
         extra_face_angle="#e8c55a"
-        extra_face_area="#a274c3"
+        extra_face_area="#b080d0"
         editmesh_active="#dcd8d4ff"
         normal="#5c8cff"
         vertex_normal="#3a9ba5"
-        split_normal="#a274c3"
+        split_normal="#b080d0"
         vertex_unreferenced="#ff5c5c"
         face_retopology="#cc8410ff"
         nurb_uline="#3ddc84"
@@ -510,7 +510,7 @@
         strips_selected="#6bcf70"
         transition_strips="#23438e"
         transition_strips_selected="#6b8ad8"
-        meta_strips="#a274c3"
+        meta_strips="#b080d0"
         meta_strips_selected="#bb8eda"
         sound_strips="#2d7a82"
         sound_strips_selected="#5cbdc7"
@@ -539,7 +539,7 @@
         anim_interpolation_linear="#3a9ba5ff"
         anim_interpolation_constant="#ff5c5cff"
         anim_interpolation_other="#3ddc84ff"
-        simulated_frames="#a274c3ff"
+        simulated_frames="#b080d0ff"
         >
         <space>
           <ThemeSpaceGeneric
@@ -644,10 +644,10 @@
         cursor="#dcd8d4"
         syntax_builtin="#6b8ad8"
         syntax_symbols="#8a9199"
-        syntax_special="#a274c3"
+        syntax_special="#b080d0"
         syntax_preprocessor="#fea413"
         syntax_reserved="#5c8cff"
-        syntax_comment="#8d847b"
+        syntax_comment="#968d84"
         syntax_string="#3ddc84"
         syntax_numbers="#fea413"
         >
@@ -673,7 +673,7 @@
         wire_select="#fea413ff"
         node_backdrop="#2e2c2aff"
         converter_node="#3a9ba5"
-        color_node="#a274c3"
+        color_node="#b080d0"
         group_node="#5c8cff"
         group_socket_node="#6b8ad8"
         frame_node="#504848ff"
@@ -690,7 +690,7 @@
         attribute_node="#5cbdc7"
         simulation_zone="#fea413ff"
         repeat_zone="#5c8cffff"
-        foreach_geometry_element_zone="#a274c3ff"
+        foreach_geometry_element_zone="#b080d0ff"
         closure_zone="#e8c55aff"
         >
         <space>
@@ -790,13 +790,13 @@
         grid="#3e3a38ff"
         marker_outline="#3e3a38"
         marker="#ff5c5c"
-        active_marker="#e85b61"
+        active_marker="#ff7a7e"
         selected_marker="#fea413"
         disabled_marker="#787068"
         locked_marker="#8a9199"
         path_before="#ff5c5c"
         path_after="#5c8cff"
-        path_keyframe_before="#e85b61"
+        path_keyframe_before="#ff7a7e"
         path_keyframe_after="#6b8ad8"
         metadatabg="#161412"
         metadatatext="#dcd8d4"
@@ -859,7 +859,7 @@
       <ThemeCollectionColor color="#e8c55a"/>
       <ThemeCollectionColor color="#3ddc84"/>
       <ThemeCollectionColor color="#5c8cff"/>
-      <ThemeCollectionColor color="#a274c3"/>
+      <ThemeCollectionColor color="#b080d0"/>
       <ThemeCollectionColor color="#bb8eda"/>
       <ThemeCollectionColor color="#cc8410"/>
     </collection_color>
@@ -870,7 +870,7 @@
       <ThemeStripColor color="#3ddc84"/>
       <ThemeStripColor color="#3a9ba5"/>
       <ThemeStripColor color="#5c8cff"/>
-      <ThemeStripColor color="#a274c3"/>
+      <ThemeStripColor color="#b080d0"/>
       <ThemeStripColor color="#bb8eda"/>
       <ThemeStripColor color="#cc8410"/>
     </strip_color>

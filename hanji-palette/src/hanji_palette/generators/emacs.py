@@ -83,20 +83,26 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
 
     if theme == "dark":
         desc = "Hanji dark theme — warm brownish backgrounds with the Hanji dyes."
-        paren_bg = "#504848"
-        # Dark: keyword uses blue-cooler (dye blue #23438E — authoritative)
-        keyword_mapping = "blue-cooler"
+        paren_fg = "yellow-warmer"
+        paren_bg = t["bg_hl"]
+        # Dark: keyword uses blue (#5C8CFF — 5.38:1 on bg, 4.90:1 on hl-line;
+        # blue-cooler #23438E is only 1.83:1 on dark bg).
+        keyword_mapping = "blue"
         # Dark: intense diff uses brighter variants
         added_intense = "green-warmer"
         removed_intense = "red-warmer"
+        docstring_mapping = "green-faint"
     else:
         desc = "Hanji light theme — warm ivory background with the Hanji dyes."
+        paren_fg = "blue"
         paren_bg = t["bg_hl"]
-        # Light: keyword uses blue (primary #23438E — best contrast at 8.73:1)
+        # Light: keyword uses blue (primary #23438E — best contrast at 7.94:1)
         keyword_mapping = "blue"
         # Light: intense diff uses dimmer/cooler variants for contrast on light bg
         added_intense = "green-cooler"
         removed_intense = "red-cooler"
+        # Light: green-faint (#43AD49) is 2.46:1 on ivory; use green (5.53:1 / 5.01:1 on hl-line)
+        docstring_mapping = "green"
 
     # Extended named colors for custom face support
     rust = t["orange_dim"]
@@ -111,6 +117,7 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
                 "bg-removed", "bg-removed-faint", "bg-removed-refine",
                 "bg-changed", "bg-changed-faint", "bg-changed-refine"]:
         bg_lines.append(f'     ({key:24} "{bg[key]}")')
+    bg_lines.append(f'     ({"bg-diff-context":24} "{t["bg_dim"]}")')
     bg_lines.append("")
     bg_lines.append("     ;; Subtle backgrounds for regions, prompts")
     for color in ["red", "green", "yellow", "blue", "magenta", "cyan"]:
@@ -221,6 +228,7 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
      (bg-hover      "{t["bg_hl"]}")
      (bg-hover-secondary "{t["bg_alt"]}")
      (bg-hl-line    "{t["bg_dim"]}")
+     (bg-popup      "{t["bg_dim"]}")
 {bg_block})
    'warm)
   "Core palette for `hanji-{name}'.")
@@ -242,8 +250,8 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
     (constant yellow-warmer)
     (variable fg-main)
     (comment fg-alt)
-    (docstring green-faint)
-    (docmarkup green-faint)
+    (docstring {docstring_mapping})
+    (docmarkup {docstring_mapping})
 
     ;; Operators and delimiters
     (bracket fg-alt)
@@ -284,7 +292,7 @@ def generate_emacs_theme(palette: dict, theme: str) -> str:
     (fg-completion-match-3 green)
 
     ;; Paren match
-    (fg-paren-match blue)
+    (fg-paren-match {paren_fg})
     (bg-paren-match "{paren_bg}")
 
     ;; Links

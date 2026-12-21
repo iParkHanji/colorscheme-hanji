@@ -10,17 +10,17 @@ desc = "Hanji colorscheme — light variant"
 cwd = { fg = "#23438E" }
 hovered = { bg = "#D6D2C6" }
 preview_hovered = { bg = "#E5E1D6" }
-find_keyword = { fg = "#247B2B", bold = true }
+find_keyword = { fg = "#246C29", bold = true }
 find_position = { fg = "#7A4FA0", italic = true }
-marker_copied = { fg = "#247B2B", bg = "#247B2B" }
+marker_copied = { fg = "#246C29", bg = "#246C29" }
 marker_cut = { fg = "#C4181F", bg = "#C4181F" }
 marker_marked = { fg = "#23438E", bg = "#23438E" }
-marker_selected = { fg = "#956003", bg = "#956003" }
+marker_selected = { fg = "#7A4E02", bg = "#7A4E02" }
 tab_active = { fg = "#1B1916", bg = "#F3EDDF" }
 tab_inactive = { fg = "#7D7871", bg = "#EAE2D2" }
-count_copied = { fg = "#F3EDDF", bg = "#247B2B" }
+count_copied = { fg = "#F3EDDF", bg = "#246C29" }
 count_cut = { fg = "#F3EDDF", bg = "#C4181F" }
-count_selected = { fg = "#F3EDDF", bg = "#956003" }
+count_selected = { fg = "#F3EDDF", bg = "#7A4E02" }
 border_symbol = "|"
 border_style = { fg = "#D6D2C6" }
 
@@ -29,15 +29,15 @@ separator_open = ""
 separator_close = ""
 separator_style = { fg = "#D6D2C6", bg = "#D6D2C6" }
 mode_normal = { fg = "#F3EDDF", bg = "#23438E", bold = true }
-mode_select = { fg = "#F3EDDF", bg = "#247B2B", bold = true }
+mode_select = { fg = "#F3EDDF", bg = "#246C29", bold = true }
 mode_unset = { fg = "#F3EDDF", bg = "#7A4FA0", bold = true }
 progress_label = { fg = "#1B1916", bold = true }
-progress_normal = { fg = "#23438E", bg = "#D6D2C6" }
-progress_error = { fg = "#C4181F", bg = "#D6D2C6" }
+progress_normal = { fg = "#23438E", bg = "#EAE2D2" }
+progress_error = { fg = "#C4181F", bg = "#EAE2D2" }
 permissions_t = { fg = "#23438E" }
-permissions_r = { fg = "#247B2B" }
+permissions_r = { fg = "#246C29" }
 permissions_w = { fg = "#C4181F" }
-permissions_x = { fg = "#956003" }
+permissions_x = { fg = "#7A4E02" }
 permissions_s = { fg = "#7D7871" }
 
 [input]
@@ -48,13 +48,13 @@ selected = { bg = "#D6D2C6" }
 
 [select]
 border = { fg = "#23438E" }
-active = { fg = "#247B2B", bold = true }
+active = { fg = "#246C29", bold = true }
 inactive = { fg = "#3A3733" }
 
 [which]
 cols = 3
 mask = { bg = "#E5E1D6" }
-cand = { fg = "#27757D" }
+cand = { fg = "#236068" }
 rest = { fg = "#7D7871" }
 desc = { fg = "#3A3733" }
 separator = "  "

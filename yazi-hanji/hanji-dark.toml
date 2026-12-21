@@ -11,7 +11,7 @@ cwd = { fg = "#5C8CFF" }
 hovered = { bg = "#3E3A38" }
 preview_hovered = { bg = "#2E2C2A" }
 find_keyword = { fg = "#3DDC84", bold = true }
-find_position = { fg = "#A274C3", italic = true }
+find_position = { fg = "#B080D0", italic = true }
 marker_copied = { fg = "#3DDC84", bg = "#3DDC84" }
 marker_cut = { fg = "#FF5C5C", bg = "#FF5C5C" }
 marker_marked = { fg = "#5C8CFF", bg = "#5C8CFF" }
@@ -30,10 +30,10 @@ separator_close = ""
 separator_style = { fg = "#3E3A38", bg = "#3E3A38" }
 mode_normal = { fg = "#1E1C1A", bg = "#5C8CFF", bold = true }
 mode_select = { fg = "#1E1C1A", bg = "#3DDC84", bold = true }
-mode_unset = { fg = "#1E1C1A", bg = "#A274C3", bold = true }
+mode_unset = { fg = "#1E1C1A", bg = "#B080D0", bold = true }
 progress_label = { fg = "#DCD8D4", bold = true }
-progress_normal = { fg = "#5C8CFF", bg = "#3E3A38" }
-progress_error = { fg = "#FF5C5C", bg = "#3E3A38" }
+progress_normal = { fg = "#5C8CFF", bg = "#262422" }
+progress_error = { fg = "#FF5C5C", bg = "#262422" }
 permissions_t = { fg = "#5C8CFF" }
 permissions_r = { fg = "#3DDC84" }
 permissions_w = { fg = "#FF5C5C" }

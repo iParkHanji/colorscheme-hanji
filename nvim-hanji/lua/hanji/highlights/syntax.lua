@@ -6,6 +6,11 @@ local M = {}
 function M.get(c, config)
   -- Rainbow heading colors cycle
   local heading_colors = { c.blue, c.magenta, c.cyan, c.green, c.orange, c.red, c.yellow, c.blue_bright }
+  -- In dark mode, *_dim tokens are dark background fills (<4:1 on #1E1C1A), so
+  -- secondary syntax foregrounds use the lighter *_bright accents instead.
+  local is_dark = config.theme ~= "light"
+  local magenta_alt = is_dark and c.magenta_bright or c.magenta_dim
+  local green_alt = is_dark and c.green_bright or c.green_dim
 
   return {
     -- Traditional vim syntax groups
@@ -28,11 +33,11 @@ function M.get(c, config)
     Keyword        = { fg = c.blue },
     Exception      = { fg = c.blue },
 
-    PreProc        = { fg = c.magenta_dim },
-    Include        = { fg = c.magenta_dim },
-    Define         = { fg = c.magenta_dim },
-    Macro          = { fg = c.magenta_dim },
-    PreCondit      = { fg = c.magenta_dim },
+    PreProc        = { fg = magenta_alt },
+    Include        = { fg = magenta_alt },
+    Define         = { fg = magenta_alt },
+    Macro          = { fg = magenta_alt },
+    PreCondit      = { fg = magenta_alt },
 
     Type           = { fg = c.magenta },
     StorageClass   = { fg = c.blue },
@@ -58,13 +63,13 @@ function M.get(c, config)
     ["@keyword"]                = { fg = c.blue },
     ["@keyword.function"]       = { fg = c.blue },
     ["@keyword.operator"]       = { fg = c.blue },
-    ["@keyword.import"]         = { fg = c.magenta_dim },
+    ["@keyword.import"]         = { fg = magenta_alt },
     ["@keyword.return"]         = { fg = c.red, bold = true },
     ["@keyword.exception"]      = { fg = c.red, bold = true },
     ["@keyword.conditional"]    = { fg = c.blue },
     ["@keyword.repeat"]         = { fg = c.blue },
     ["@keyword.storage"]        = { fg = c.blue },
-    ["@keyword.directive"]      = { fg = c.magenta_dim },
+    ["@keyword.directive"]      = { fg = magenta_alt },
     ["@keyword.coroutine"]      = { fg = c.blue },
 
     -- Functions
@@ -73,7 +78,7 @@ function M.get(c, config)
     ["@function.builtin"]       = { fg = c.blue_bright },
     ["@function.method"]        = { fg = c.cyan },
     ["@function.method.call"]   = { fg = c.cyan },
-    ["@function.macro"]         = { fg = c.magenta_dim },
+    ["@function.macro"]         = { fg = magenta_alt },
 
     -- Variables
     ["@variable"]               = { fg = c.fg },
@@ -85,7 +90,7 @@ function M.get(c, config)
     ["@string"]                 = { fg = c.green },
     ["@string.escape"]          = { fg = c.orange, bold = true },
     ["@string.regex"]           = { fg = c.orange },
-    ["@string.special"]         = { fg = c.green_dim },
+    ["@string.special"]         = { fg = green_alt },
     ["@string.special.symbol"]   = { fg = c.cyan },
     ["@string.special.url"]      = { fg = c.blue_bright, underline = true },
     ["@string.documentation"]   = { fg = c.comment },
@@ -94,13 +99,13 @@ function M.get(c, config)
 
     -- Types
     ["@type"]                   = { fg = c.magenta },
-    ["@type.builtin"]           = { fg = c.magenta_dim },
+    ["@type.builtin"]           = { fg = magenta_alt },
     ["@type.definition"]        = { fg = c.magenta },
     ["@type.qualifier"]         = { fg = c.blue },
 
     -- Constants & numbers
     ["@constant"]               = { fg = c.orange },
-    ["@constant.builtin"]       = { fg = c.orange_bright },
+    ["@constant.builtin"]       = { fg = c.orange, bold = true },
     ["@constant.macro"]         = { fg = c.orange },
     ["@number"]                 = { fg = c.orange },
     ["@number.float"]           = { fg = c.orange },
@@ -134,13 +139,13 @@ function M.get(c, config)
 
     -- Constructors & namespaces
     ["@constructor"]            = { fg = c.magenta },
-    ["@namespace"]              = { fg = c.magenta_dim },
-    ["@module"]                 = { fg = c.magenta_dim },
+    ["@namespace"]              = { fg = magenta_alt },
+    ["@module"]                 = { fg = magenta_alt },
 
     -- Labels & misc
     ["@label"]                  = { fg = c.blue },
-    ["@attribute"]              = { fg = c.magenta_dim },
-    ["@attribute.builtin"]      = { fg = c.magenta_dim },
+    ["@attribute"]              = { fg = magenta_alt },
+    ["@attribute.builtin"]      = { fg = magenta_alt },
 
     -- Text / markup (legacy @text.* names)
     ["@text"]                   = { fg = c.fg },
@@ -164,7 +169,7 @@ function M.get(c, config)
     ["@text.diff.add"]          = { fg = c.green },
     ["@text.diff.delete"]       = { fg = c.red },
     ["@text.math"]              = { fg = c.cyan },
-    ["@text.environment"]       = { fg = c.magenta_dim },
+    ["@text.environment"]       = { fg = magenta_alt },
     ["@text.environment.name"]  = { fg = c.magenta },
 
     -- Markup (new @markup.* names, Neovim 0.10+)
@@ -189,7 +194,7 @@ function M.get(c, config)
     ["@markup.list.checked"]      = { fg = c.green },
     ["@markup.list.unchecked"]    = { fg = c.fg_muted },
     ["@markup.math"]              = { fg = c.cyan },
-    ["@markup.environment"]       = { fg = c.magenta_dim },
+    ["@markup.environment"]       = { fg = magenta_alt },
     ["@markup.environment.name"]  = { fg = c.magenta },
     ["@markup.quote"]             = { fg = c.fg_dim, italic = true },
 

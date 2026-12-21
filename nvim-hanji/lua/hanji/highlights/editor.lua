@@ -8,6 +8,8 @@ function M.get(c, config)
   local bg = transparent and c.none or c.bg
   local bg_float = transparent and c.none or c.bg_dim
   local bg_sign = transparent and c.none or c.bg
+  -- Dark ink on bright amber (#FEA413) for IncSearch/CurSearch in both themes (~9.6:1)
+  local search_hi_fg = config.theme == "light" and c.fg or c.bg
 
   return {
     -- Base
@@ -32,8 +34,8 @@ function M.get(c, config)
 
     -- Search
     Search       = { fg = c.bg, bg = c.orange },
-    IncSearch    = { fg = c.bg, bg = c.orange_bright },
-    CurSearch    = { fg = c.bg, bg = c.orange_bright, bold = true },
+    IncSearch    = { fg = search_hi_fg, bg = c.orange_bright },
+    CurSearch    = { fg = search_hi_fg, bg = c.orange_bright, bold = true },
     Substitute   = { fg = c.bg, bg = c.red },
 
     -- Line numbers & gutter
@@ -71,7 +73,7 @@ function M.get(c, config)
 
     -- Misc UI
     Directory    = { fg = c.blue },
-    Title        = { fg = c.blue_dim, bold = true },
+    Title        = { fg = c.blue, bold = true },
     SpecialKey   = { fg = c.fg_muted },
     NonText      = { fg = c.bg_hl },
     Conceal      = { fg = c.fg_subtle },

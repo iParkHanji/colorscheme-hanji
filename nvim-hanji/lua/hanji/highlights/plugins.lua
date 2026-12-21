@@ -6,6 +6,9 @@ local M = {}
 function M.get(c, config)
   local transparent = config.transparent
   local bg_float = transparent and c.none or c.bg_dim
+  local is_dark = config.theme ~= "light"
+  local magenta_alt = is_dark and c.magenta_bright or c.magenta_dim
+  local blue_scope = is_dark and c.blue or c.blue_dim
 
   return {
     -- =====================================================================
@@ -93,7 +96,7 @@ function M.get(c, config)
     -- Indent-blankline
     -- =====================================================================
     IblIndent                  = { fg = c.bg_hl },
-    IblScope                   = { fg = c.blue_dim },
+    IblScope                   = { fg = blue_scope },
     IblWhitespace              = { fg = c.bg_hl },
 
     -- =====================================================================
@@ -129,7 +132,7 @@ function M.get(c, config)
     SnacksDashboardTitle       = { fg = c.blue, bold = true },
     SnacksDashboardSpecial     = { fg = c.orange },
     SnacksIndent               = { fg = c.bg_hl },
-    SnacksIndentScope          = { fg = c.blue_dim },
+    SnacksIndentScope          = { fg = blue_scope },
 
     -- =====================================================================
     -- Flash.nvim
@@ -162,13 +165,13 @@ function M.get(c, config)
     LazyReasonStart            = { fg = c.red },
     LazyReasonSource           = { fg = c.fg_dim },
     LazyReasonRuntime          = { fg = c.fg_dim },
-    LazyReasonImport           = { fg = c.magenta_dim },
-    LazyReasonRequire          = { fg = c.magenta_dim },
+    LazyReasonImport           = { fg = magenta_alt },
+    LazyReasonRequire          = { fg = magenta_alt },
 
     -- =====================================================================
     -- Mini
     -- =====================================================================
-    MiniIndentscopeSymbol      = { fg = c.blue_dim },
+    MiniIndentscopeSymbol      = { fg = blue_scope },
     MiniIndentscopePrefix      = { nocombine = true },
 
     -- Mini.icons / Mini.files
@@ -222,7 +225,7 @@ function M.get(c, config)
     CmpItemKindVariable        = { fg = c.fg },
     CmpItemKindClass           = { fg = c.magenta },
     CmpItemKindInterface       = { fg = c.magenta },
-    CmpItemKindModule          = { fg = c.magenta_dim },
+    CmpItemKindModule          = { fg = magenta_alt },
     CmpItemKindProperty        = { fg = c.fg_dim },
     CmpItemKindUnit            = { fg = c.orange },
     CmpItemKindValue           = { fg = c.orange },
@@ -258,9 +261,9 @@ function M.get(c, config)
     NavicText                  = { fg = c.fg },
     NavicSeparator             = { fg = c.fg_muted },
     NavicIconsFile             = { fg = c.blue },
-    NavicIconsModule           = { fg = c.magenta_dim },
-    NavicIconsNamespace        = { fg = c.magenta_dim },
-    NavicIconsPackage          = { fg = c.magenta_dim },
+    NavicIconsModule           = { fg = magenta_alt },
+    NavicIconsNamespace        = { fg = magenta_alt },
+    NavicIconsPackage          = { fg = magenta_alt },
     NavicIconsClass            = { fg = c.magenta },
     NavicIconsMethod           = { fg = c.cyan },
     NavicIconsProperty         = { fg = c.fg_dim },

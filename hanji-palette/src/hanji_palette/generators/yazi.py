@@ -40,8 +40,8 @@ mode_normal = {{ fg = "{t['bg']}", bg = "{t['blue']}", bold = true }}
 mode_select = {{ fg = "{t['bg']}", bg = "{t['green']}", bold = true }}
 mode_unset = {{ fg = "{t['bg']}", bg = "{t['magenta']}", bold = true }}
 progress_label = {{ fg = "{t['fg']}", bold = true }}
-progress_normal = {{ fg = "{t['blue']}", bg = "{t['border']}" }}
-progress_error = {{ fg = "{t['red']}", bg = "{t['border']}" }}
+progress_normal = {{ fg = "{t['blue']}", bg = "{t['bg_dim']}" }}
+progress_error = {{ fg = "{t['red']}", bg = "{t['bg_dim']}" }}
 permissions_t = {{ fg = "{t['blue']}" }}
 permissions_r = {{ fg = "{t['green']}" }}
 permissions_w = {{ fg = "{t['red']}" }}

@@ -26,7 +26,7 @@ def check_wcag(fg: str, bg: str) -> dict:
 
 
 def validate_palette(palette: dict) -> list[dict]:
-    """Check all semantic fg colors against theme backgrounds.
+    """Check all semantic fg colors against theme bg and bg_dim surfaces.
 
     Returns list of results with pass/fail for each pair.
     """
@@ -34,9 +34,12 @@ def validate_palette(palette: dict) -> list[dict]:
 
     results = []
     for theme in ("dark", "light"):
-        bg = palette[theme]["bg"]
         semantic = get_semantic_colors(palette, theme)
-        for role, color in semantic.items():
-            wcag = check_wcag(color, bg)
-            results.append({"theme": theme, "role": role, "fg": color, "bg": bg, **wcag})
+        for surface in ("bg", "bg_dim"):
+            bg = palette[theme][surface]
+            for role, color in semantic.items():
+                wcag = check_wcag(color, bg)
+                results.append(
+                    {"theme": theme, "surface": surface, "role": role, "fg": color, "bg": bg, **wcag}
+                )
     return results

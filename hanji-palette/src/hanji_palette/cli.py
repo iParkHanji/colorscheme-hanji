@@ -16,7 +16,8 @@ def cmd_validate(args):
     for r in results:
         status = "PASS" if r["aa"] else "FAIL"
         aaa = " (AAA)" if r["aaa"] else ""
-        print(f"  [{status}] {r['theme']:5s} {r['role']:12s} {r['fg']} on {r['bg']}  ratio={r['ratio']}{aaa}")
+        surf = r.get("surface", "bg")
+        print(f"  [{status}] {r['theme']:5s} {surf:6s} {r['role']:12s} {r['fg']} on {r['bg']}  ratio={r['ratio']}{aaa}")
 
     print(f"\n  {len(results) - len(failures)}/{len(results)} pass AA, {len(failures)} failures\n")
 

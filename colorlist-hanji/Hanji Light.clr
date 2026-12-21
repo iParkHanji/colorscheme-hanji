@@ -424,7 +424,7 @@
 			<integer>1</integer>
 			<key>NSComponents</key>
 			<data>
-			MC4xNDExNzY0NzA2IDAuNDgyMzUyOTQxMiAwLjE2ODYyNzQ1MTAg
+			MC4xNDExNzY0NzA2IDAuNDIzNTI5NDExOCAwLjE2MDc4NDMxMzcg
 			MQ==
 			</data>
 			<key>NSCustomColorSpace</key>
@@ -438,7 +438,7 @@
 			</data>
 			<key>NSRGB</key>
 			<data>
-			MC4xNDExNzY0NzA2IDAuNDgyMzUyOTQxMiAwLjE2ODYyNzQ1MTAA
+			MC4xNDExNzY0NzA2IDAuNDIzNTI5NDExOCAwLjE2MDc4NDMxMzcA
 			</data>
 		</dict>
 		<dict>
@@ -451,7 +451,7 @@
 			<integer>1</integer>
 			<key>NSComponents</key>
 			<data>
-			MC41ODQzMTM3MjU1IDAuMzc2NDcwNTg4MiAwLjAxMTc2NDcwNTkg
+			MC40Nzg0MzEzNzI1IDAuMzA1ODgyMzUyOSAwLjAwNzg0MzEzNzMg
 			MQ==
 			</data>
 			<key>NSCustomColorSpace</key>
@@ -465,7 +465,7 @@
 			</data>
 			<key>NSRGB</key>
 			<data>
-			MC41ODQzMTM3MjU1IDAuMzc2NDcwNTg4MiAwLjAxMTc2NDcwNTkA
+			MC40Nzg0MzEzNzI1IDAuMzA1ODgyMzUyOSAwLjAwNzg0MzEzNzMA
 			</data>
 		</dict>
 		<dict>
@@ -505,7 +505,7 @@
 			<integer>1</integer>
 			<key>NSComponents</key>
 			<data>
-			MC4xNTI5NDExNzY1IDAuNDU4ODIzNTI5NCAwLjQ5MDE5NjA3ODQg
+			MC4xMzcyNTQ5MDIwIDAuMzc2NDcwNTg4MiAwLjQwNzg0MzEzNzMg
 			MQ==
 			</data>
 			<key>NSCustomColorSpace</key>
@@ -519,7 +519,7 @@
 			</data>
 			<key>NSRGB</key>
 			<data>
-			MC4xNTI5NDExNzY1IDAuNDU4ODIzNTI5NCAwLjQ5MDE5NjA3ODQA
+			MC4xMzcyNTQ5MDIwIDAuMzc2NDcwNTg4MiAwLjQwNzg0MzEzNzMA
 			</data>
 		</dict>
 		<dict>
@@ -532,7 +532,7 @@
 			<integer>1</integer>
 			<key>NSComponents</key>
 			<data>
-			MC41MDU4ODIzNTI5IDAuNDExNzY0NzA1OSAwLjA4MjM1Mjk0MTIg
+			MC40NTQ5MDE5NjA4IDAuMzY4NjI3NDUxMCAwLjA3MDU4ODIzNTMg
 			MQ==
 			</data>
 			<key>NSCustomColorSpace</key>
@@ -546,7 +546,7 @@
 			</data>
 			<key>NSRGB</key>
 			<data>
-			MC41MDU4ODIzNTI5IDAuNDExNzY0NzA1OSAwLjA4MjM1Mjk0MTIA
+			MC40NTQ5MDE5NjA4IDAuMzY4NjI3NDUxMCAwLjA3MDU4ODIzNTMA
 			</data>
 		</dict>
 		<dict>
@@ -748,7 +748,7 @@
 			<integer>1</integer>
 			<key>NSComponents</key>
 			<data>
-			MC40MzEzNzI1NDkwIDAuNDE1Njg2Mjc0NSAwLjM4ODIzNTI5NDEg
+			MC4zNjA3ODQzMTM3IDAuMzQ1MDk4MDM5MiAwLjMyMTU2ODYyNzUg
 			MQ==
 			</data>
 			<key>NSCustomColorSpace</key>
@@ -762,7 +762,7 @@
 			</data>
 			<key>NSRGB</key>
 			<data>
-			MC40MzEzNzI1NDkwIDAuNDE1Njg2Mjc0NSAwLjM4ODIzNTI5NDEA
+			MC4zNjA3ODQzMTM3IDAuMzQ1MDk4MDM5MiAwLjMyMTU2ODYyNzUA
 			</data>
 		</dict>
 		<dict>

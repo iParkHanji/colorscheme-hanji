@@ -2,11 +2,11 @@
 # Place in ~/.config/lsd/colors.yaml
 
 user: 65
-group: 136
+group: 100
 
 permission:
   read: 65
-  write: 136
+  write: 100
   exec: 161
   exec-sticky: 103
   no-access: 102
@@ -19,7 +19,7 @@ date:
 size:
   none: 102
   small: 65
-  medium: 136
+  medium: 100
   large: 161
 
 inode:

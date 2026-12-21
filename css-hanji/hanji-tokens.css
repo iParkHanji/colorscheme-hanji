@@ -25,7 +25,7 @@
   --border-subtle: rgba(62, 58, 56, 0.5);
   --bg-glass: rgba(30, 28, 26, 0.85);
   --selection-bg: #2E4C7A;
-  --comment: #8D847B;
+  --comment: #968D84;
   --cursor: #DCD8D4;
   --success: #3DDC84;
   --error: #FF5C5C;
@@ -40,13 +40,13 @@
   --chart-1: #5C8CFF;
   --chart-2: #FEA413;
   --chart-3: #3DDC84;
-  --chart-4: #A274C3;
+  --chart-4: #B080D0;
   --chart-5: #3A9BA5;
   --chart-6: #FF5C5C;
   --chart-7: #A9C2FF;
   --chart-8: #FEC15F;
   --chart-9: #7EE8AD;
-  --chart-10: #C6A9DA;
+  --chart-10: #D3B8E5;
   --chart-11: #63BFC8;
   --chart-12: #FFA9A9;
   --chart-step-0: rgba(92, 140, 255, 0.12);
@@ -72,27 +72,27 @@
   --border-subtle: rgba(214, 210, 198, 0.5);
   --bg-glass: rgba(243, 237, 223, 0.85);
   --selection-bg: #D6E3F3;
-  --comment: #6E6A63;
+  --comment: #5C5852;
   --cursor: #1B1916;
-  --success: #247B2B;
+  --success: #246C29;
   --error: #C4181F;
-  --warning: #956003;
+  --warning: #7A4E02;
   --info: #23438E;
 
   --accent: var(--hanji-blue);
 
   --chart-1: #23438E;
-  --chart-2: #956003;
-  --chart-3: #247B2B;
+  --chart-2: #7A4E02;
+  --chart-3: #246C29;
   --chart-4: #7A4FA0;
-  --chart-5: #27757D;
+  --chart-5: #236068;
   --chart-6: #C4181F;
   --chart-7: #3260CB;
-  --chart-8: #E09005;
-  --chart-9: #35B640;
+  --chart-8: #C57E03;
+  --chart-9: #37A53F;
   --chart-10: #A07DBF;
-  --chart-11: #39ACB7;
+  --chart-11: #3695A1;
   --chart-12: #E84148;
   --chart-step-0: rgba(35, 67, 142, 0.08);
-  --chart-step-1: rgba(149, 96, 3, 0.07);
+  --chart-step-1: rgba(122, 78, 2, 0.07);
 }

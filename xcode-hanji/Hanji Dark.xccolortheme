@@ -45,7 +45,7 @@
 	<key>DVTMarkupTextStrongColor</key>
 	<string>0.862745 0.847059 0.831373 1</string>
 	<key>DVTScrollbarMarkerAnalyzerColor</key>
-	<string>0.635294 0.454902 0.764706 1</string>
+	<string>0.690196 0.501961 0.815686 1</string>
 	<key>DVTScrollbarMarkerBreakpointColor</key>
 	<string>0.360784 0.54902 1 1</string>
 	<key>DVTScrollbarMarkerDiffColor</key>
@@ -55,7 +55,7 @@
 	<key>DVTScrollbarMarkerErrorColor</key>
 	<string>1 0.360784 0.360784 1</string>
 	<key>DVTScrollbarMarkerRuntimeIssueColor</key>
-	<string>0.635294 0.454902 0.764706 1</string>
+	<string>0.690196 0.501961 0.815686 1</string>
 	<key>DVTScrollbarMarkerWarningColor</key>
 	<string>0.996078 0.643137 0.07451 1</string>
 	<key>DVTSourceTextBackground</key>
@@ -77,17 +77,17 @@
 		<key>xcode.syntax.character</key>
 		<string>0.239216 0.862745 0.517647 1</string>
 		<key>xcode.syntax.comment</key>
-		<string>0.552941 0.517647 0.482353 1</string>
+		<string>0.588235 0.552941 0.517647 1</string>
 		<key>xcode.syntax.comment.doc</key>
-		<string>0.552941 0.517647 0.482353 1</string>
+		<string>0.588235 0.552941 0.517647 1</string>
 		<key>xcode.syntax.comment.doc.keyword</key>
 		<string>0.541176 0.568627 0.6 1</string>
 		<key>xcode.syntax.declaration.other</key>
 		<string>0.360784 0.54902 1 1</string>
 		<key>xcode.syntax.declaration.type</key>
-		<string>0.635294 0.454902 0.764706 1</string>
+		<string>0.690196 0.501961 0.815686 1</string>
 		<key>xcode.syntax.identifier.class</key>
-		<string>0.635294 0.454902 0.764706 1</string>
+		<string>0.690196 0.501961 0.815686 1</string>
 		<key>xcode.syntax.identifier.class.system</key>
 		<string>0.419608 0.541176 0.847059 1</string>
 		<key>xcode.syntax.identifier.constant</key>
@@ -103,7 +103,7 @@
 		<key>xcode.syntax.identifier.macro.system</key>
 		<string>0.419608 0.541176 0.847059 1</string>
 		<key>xcode.syntax.identifier.type</key>
-		<string>0.635294 0.454902 0.764706 1</string>
+		<string>0.690196 0.501961 0.815686 1</string>
 		<key>xcode.syntax.identifier.type.system</key>
 		<string>0.419608 0.541176 0.847059 1</string>
 		<key>xcode.syntax.identifier.variable</key>

@@ -84,8 +84,8 @@ names(.hanji_light_12) <- .hanji_palette_names
 
 # ── Dark theme (12 colors: 6 bases + 6 midtones) ──
 .hanji_dark_12 <- c(
-  "#5C8CFF", "#FEA413", "#3DDC84", "#FF5C5C", "#3A9BA5", "#A274C3",
-  "#6B8AD8", "#FFBD4A", "#6BCF70", "#E85B61", "#5CBDC7", "#BB8EDA"
+  "#5C8CFF", "#FEA413", "#3DDC84", "#FF5C5C", "#3A9BA5", "#B080D0",
+  "#6B8AD8", "#FFBD4A", "#6BCF70", "#FF7A7E", "#5CBDC7", "#BB8EDA"
 )
 names(.hanji_dark_12) <- .hanji_palette_names
 

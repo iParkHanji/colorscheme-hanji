@@ -18,13 +18,13 @@ search-selected-background = #fea413
 # ANSI 16 (0-7 normal, 8-15 bright)
 palette = 0=#1b1916
 palette = 1=#c4181f
-palette = 2=#247b2b
-palette = 3=#956003
+palette = 2=#246c29
+palette = 3=#7a4e02
 palette = 4=#23438e
 palette = 5=#7a4fa0
-palette = 6=#27757d
+palette = 6=#236068
 palette = 7=#e5e1d6
-palette = 8=#6e6a63
+palette = 8=#5c5852
 palette = 9=#d4252c
 palette = 10=#43ad49
 palette = 11=#fea413

@@ -382,7 +382,7 @@ def test_generate_ghostty_light():
     assert pairs["background"] == "#f3eddf"
     assert pairs["cursor-text"] == "#f3eddf"
     palette_lines = [v for k, v in _ghostty_pairs(result) if k == "palette"]
-    assert "3=#956003" in palette_lines  # ANSI yellow readable on ivory
+    assert "3=#7a4e02" in palette_lines  # ANSI yellow readable on ivory & bg_dim
 
 
 # ── herdr ───────────────────────────────────────────────────
@@ -422,7 +422,7 @@ def test_generate_herdr_fixed_light():
     assert theme["name"] == "catppuccin-latte"
     assert "auto_switch" not in theme
     assert set(theme["custom"]) == set(HERDR_TOKENS)
-    assert theme["custom"]["peach"] == "#956003"  # warning tone, AA on ivory
+    assert theme["custom"]["peach"] == "#7A4E02"  # warning tone, AA on ivory & bg_dim
 
 
 # ── tmux / Starship ─────────────────────────────────────────

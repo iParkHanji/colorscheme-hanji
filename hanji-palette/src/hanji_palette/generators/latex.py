@@ -30,17 +30,17 @@ _SHARED = [
     ("hanjiMagenta", "magenta"),
 ]
 
-# Text that sits on the tinted surface: light mode needs darker variants
-# to keep 4.5:1 on bg_dim; dark mode's base hues already pass.
+# Text that sits on the tinted surface (bg_dim): base semantic hues now pass
+# WCAG AA (>= 4.5:1) on bg_dim too; OnSurface aliases are kept for compatibility.
 _ON_SURFACE = {
     "light": [
         ("hanjiBlueOnSurface", "blue"),
-        ("hanjiOrangeOnSurface", "orange_dim"),
-        ("hanjiGreenOnSurface", "green_dim"),
+        ("hanjiOrangeOnSurface", "orange"),
+        ("hanjiGreenOnSurface", "green"),
         ("hanjiRedOnSurface", "red"),
-        ("hanjiCyanOnSurface", "cyan_dim"),
+        ("hanjiCyanOnSurface", "cyan"),
         ("hanjiMagentaOnSurface", "magenta"),
-        ("hanjiCommentOnSurface", "fg_subtle"),
+        ("hanjiCommentOnSurface", "comment"),
     ],
     "dark": [
         ("hanjiBlueOnSurface", "blue"),

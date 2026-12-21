@@ -15,9 +15,9 @@ gui:
     selectedRangeBgColor:
       - "#3E3A38"
     cherryPickedCommitBgColor:
-      - "#2D7A82"
-    cherryPickedCommitFgColor:
       - "#3A9BA5"
+    cherryPickedCommitFgColor:
+      - "#1E1C1A"
     unstagedChangesColor:
       - "#FF5C5C"
     defaultFgColor:

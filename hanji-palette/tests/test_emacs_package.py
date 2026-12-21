@@ -110,3 +110,22 @@ def test_emacs_checkout_never_says_brand():
             if f.is_file() and ".git" not in f.parts
             and re.search(r"(?<![a-z])brand", f.read_text(errors="ignore"), re.I)]
     assert hits == []
+
+
+@pytest.mark.parametrize("theme,text", _themes())
+def test_emacs_syntax_overrides_pass_aa_on_bg_and_hl_line(theme, text):
+    """Every syntax & paren-match override in both dark and light Emacs themes passes AA."""
+    from hanji_palette.validate import contrast_ratio
+
+    defs = dict(re.findall(r'\(([a-z0-9-]+)\s+"(#[0-9A-Fa-f]{6})"\)', text))
+    overrides = dict(re.findall(r'^\s+\(([a-z0-9-]+)\s+([a-z0-9-]+)\)\s*$', text, re.M))
+    bg, hl = defs["bg-main"], defs["bg-hl-line"]
+    for role in ("keyword", "builtin", "fnname", "string", "type", "constant",
+                 "variable", "comment", "docstring", "docmarkup", "err", "warning", "info"):
+        fg = defs[overrides[role]]
+        for surf_name, surf in (("bg-main", bg), ("bg-hl-line", hl)):
+            ratio = contrast_ratio(fg, surf)
+            assert ratio >= 4.5, (theme, role, overrides[role], fg, surf_name, surf, round(ratio, 2))
+    paren_fg = defs[overrides["fg-paren-match"]]
+    paren_bg = defs["bg-paren-match"]
+    assert contrast_ratio(paren_fg, paren_bg) >= 4.5, (theme, paren_fg, paren_bg)

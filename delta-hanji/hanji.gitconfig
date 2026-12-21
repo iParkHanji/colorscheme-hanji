@@ -27,16 +27,16 @@
     light = true
     minus-style = syntax "#EDD3C7"
     minus-emph-style = syntax "#E7B7AF"
-    plus-style = syntax "#DADFC9"
-    plus-emph-style = syntax "#BFD0B2"
+    plus-style = syntax "#DADDC9"
+    plus-emph-style = syntax "#BFCCB1"
     inline-hint-style = "#7D7871"
     line-numbers-minus-style = "#C4181F"
-    line-numbers-plus-style = "#247B2B"
+    line-numbers-plus-style = "#246C29"
     line-numbers-zero-style = "#7D7871"
     commit-decoration-style = "#23438E" ol
     file-style = "#1B1916" bold
     file-decoration-style = "#23438E" ul
-    hunk-header-decoration-style = "#27757D" box
+    hunk-header-decoration-style = "#236068" box
     hunk-header-style = file line-number "#3A3733"
 
 [delta "hanji-dark-solid"]
@@ -56,11 +56,11 @@
     zero-style = syntax "#F3EDDF"
     line-numbers-zero-style = "#7D7871" "#F3EDDF"
     line-numbers-minus-style = "#C4181F" "#F3EDDF"
-    line-numbers-plus-style = "#247B2B" "#F3EDDF"
+    line-numbers-plus-style = "#246C29" "#F3EDDF"
     line-numbers-left-style = "#7D7871" "#F3EDDF"
     line-numbers-right-style = "#7D7871" "#F3EDDF"
     file-style = "#1B1916" bold "#F3EDDF"
     commit-style = "#1B1916" bold "#F3EDDF"
     hunk-header-style = file line-number "#3A3733" "#F3EDDF"
     hunk-header-file-style = "#3A3733" bold "#F3EDDF"
-    hunk-header-line-number-style = "#27757D" "#F3EDDF"
+    hunk-header-line-number-style = "#236068" "#F3EDDF"

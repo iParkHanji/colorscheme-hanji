@@ -8,7 +8,7 @@ permission:
   read: 79
   write: 222
   exec: 210
-  exec-sticky: 140
+  exec-sticky: 146
   no-access: 102
 
 date:

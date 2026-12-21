@@ -22,9 +22,9 @@ gui:
     selectedRangeBgColor:
       - "{t['bg_hl']}"
     cherryPickedCommitBgColor:
-      - "{t['cyan_dim']}"
-    cherryPickedCommitFgColor:
       - "{t['cyan']}"
+    cherryPickedCommitFgColor:
+      - "{t['bg']}"
     unstagedChangesColor:
       - "{t['red']}"
     defaultFgColor:

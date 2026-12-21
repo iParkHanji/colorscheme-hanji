@@ -68,21 +68,44 @@ def test_light_bg_is_ivory():
 
 def test_light_semantic_roles_pass_aa():
     p = load_palette()
-    bg = p["light"]["bg"]
-    low = {role: round(contrast_ratio(c, bg), 2)
-           for role, c in get_semantic_colors(p, "light").items()
-           if contrast_ratio(c, bg) < 4.5}
-    assert low == {}
+    for surface in ("bg", "bg_dim"):
+        bg = p["light"][surface]
+        low = {role: round(contrast_ratio(c, bg), 2)
+               for role, c in get_semantic_colors(p, "light").items()
+               if contrast_ratio(c, bg) < 4.5}
+        assert low == {}, (surface, low)
+
+
+def test_dark_semantic_roles_pass_aa():
+    p = load_palette()
+    for surface in ("bg", "bg_dim"):
+        bg = p["dark"][surface]
+        low = {role: round(contrast_ratio(c, bg), 2)
+               for role, c in get_semantic_colors(p, "dark").items()
+               if contrast_ratio(c, bg) < 4.5}
+        assert low == {}, (surface, low)
 
 
 def test_light_ansi_normal_colors_pass_aa():
-    """ANSI 1-6 are the colors terminal programs print text in."""
+    """ANSI 1-6 and bright_black pass AA on both bg and bg_dim."""
     p = load_palette()
     t = p["light"]
-    low = {k: round(contrast_ratio(t["ansi"][k], t["bg"]), 2)
-           for k in ("red", "green", "yellow", "blue", "magenta", "cyan")
-           if contrast_ratio(t["ansi"][k], t["bg"]) < 4.5}
-    assert low == {}
+    for surface in ("bg", "bg_dim"):
+        low = {k: round(contrast_ratio(t["ansi"][k], t[surface]), 2)
+               for k in ("red", "green", "yellow", "blue", "magenta", "cyan", "bright_black")
+               if contrast_ratio(t["ansi"][k], t[surface]) < 4.5}
+        assert low == {}, (surface, low)
+
+
+def test_dark_ansi_colors_pass_aa():
+    """All 15 non-black dark ANSI colors pass AA on both bg and bg_dim."""
+    p = load_palette()
+    t = p["dark"]
+    for surface in ("bg", "bg_dim"):
+        low = {k: round(contrast_ratio(c, t[surface]), 2)
+               for k, c in t["ansi"].items()
+               if k != "black" and contrast_ratio(c, t[surface]) < 4.5}
+        assert low == {}, (surface, low)
 
 
 def test_light_neutrals_are_warm():

@@ -2,7 +2,7 @@
 # Install: cp to ~/.config/matplotlib/stylelib/hanji-dark.mplstyle
 # Use: plt.style.use('hanji-dark')
 
-axes.prop_cycle: cycler('color', ["#5C8CFF", "#FEA413", "#3DDC84", "#FF5C5C", "#3A9BA5", "#A274C3", "#6B8AD8", "#FFBD4A", "#6BCF70", "#E85B61", "#5CBDC7", "#BB8EDA"])
+axes.prop_cycle: cycler('color', ["#5C8CFF", "#FEA413", "#3DDC84", "#FF5C5C", "#3A9BA5", "#B080D0", "#6B8AD8", "#FFBD4A", "#6BCF70", "#FF7A7E", "#5CBDC7", "#BB8EDA"])
 axes.facecolor: "#1E1C1A"
 axes.edgecolor: "#787068"
 axes.labelcolor: "#DCD8D4"
