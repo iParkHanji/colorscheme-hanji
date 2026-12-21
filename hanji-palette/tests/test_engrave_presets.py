@@ -70,3 +70,29 @@ def test_engrave_preset_surface_and_ansi_match_palette(theme):
     wrong = {key: (faces[key[0]].get(key[1]), want.upper())
              for key, want in expected.items() if faces[key[0]].get(key[1]) != want.upper()}
     assert not wrong, f"hanji-{theme} (face, attr): (preset, palette) {wrong}"
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+def test_engrave_preset_faces_meet_wcag_aa(theme):
+    """All syntax, doc, link, and outline faces pass WCAG AA on both bg and bg_dim."""
+    from hanji_palette.validate import contrast_ratio
+
+    palette = load_palette()[theme]
+    faces = preset_faces(theme)
+    checked = [
+        *FACE_ROLES.keys(),
+        "font-lock-doc-face",
+        "font-lock-doc-markup-face",
+        "link",
+        "link-visited",
+        "highlight",
+        "shadow",
+    ]
+    low = {}
+    for surf in ("bg", "bg_dim"):
+        bg = palette[surf]
+        for face in checked:
+            fg = faces[face].get("foreground")
+            if fg and contrast_ratio(fg, bg) < 4.5:
+                low[(surf, face)] = (fg, bg, round(contrast_ratio(fg, bg), 2))
+    assert not low, f"hanji-{theme} low contrast faces: {low}"

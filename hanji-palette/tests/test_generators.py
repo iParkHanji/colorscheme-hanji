@@ -117,16 +117,41 @@ def test_generate_lazygit_light():
     result = generate_lazygit(palette, "light")
     assert "Hanji Light" in result
 
+
+def test_lazygit_cherry_picked_contrast_meets_aa():
+    import re
+    from hanji_palette.validate import contrast_ratio
+    palette = load_palette()
+    for mode in ("dark", "light"):
+        text = generate_lazygit(palette, mode)
+        bg = re.search(r'cherryPickedCommitBgColor:\s*\n\s*-\s*"(#[0-9A-Fa-f]{6})"', text).group(1)
+        fg = re.search(r'cherryPickedCommitFgColor:\s*\n\s*-\s*"(#[0-9A-Fa-f]{6})"', text).group(1)
+        assert contrast_ratio(fg, bg) >= 4.5, (mode, fg, bg, round(contrast_ratio(fg, bg), 2))
+
+
 def test_generate_fzf_dark():
     palette = load_palette()
     result = generate_fzf(palette, "dark")
     assert "--color=" in result
     assert "export" in result
 
+
 def test_generate_fzf_light():
     palette = load_palette()
     result = generate_fzf(palette, "light")
     assert "Hanji Light" in result
+
+
+def test_fzf_highlights_meet_aa():
+    import re
+    from hanji_palette.validate import contrast_ratio
+    palette = load_palette()
+    for mode in ("dark", "light"):
+        colors = dict(re.findall(r'([a-z+]+):(#[0-9A-Fa-f]{6})', generate_fzf(palette, mode)))
+        for fg_key, bg_key in (("fg", "bg"), ("hl", "bg"), ("prompt", "bg"), ("marker", "bg"),
+                               ("fg+", "bg+"), ("hl+", "bg+")):
+            ratio = contrast_ratio(colors[fg_key], colors[bg_key])
+            assert ratio >= 4.5, (mode, fg_key, colors[fg_key], bg_key, colors[bg_key], round(ratio, 2))
 
 def test_generate_lsd_dark():
     palette = load_palette()
@@ -641,6 +666,22 @@ def test_yazi_theme_uses_mgr_section():
     for mode in ("dark", "light"):
         cfg = tomllib.loads(generate_yazi(palette, mode))
         assert "mgr" in cfg and "manager" not in cfg
+
+
+def test_yazi_badges_and_progress_bars_meet_aa():
+    from hanji_palette.generators.yazi import generate_yazi
+    from hanji_palette.validate import contrast_ratio
+    palette = load_palette()
+    for mode in ("dark", "light"):
+        cfg = tomllib.loads(generate_yazi(palette, mode))
+        for section, key in (
+            ("mgr", "tab_active"), ("mgr", "count_copied"), ("mgr", "count_cut"), ("mgr", "count_selected"),
+            ("status", "mode_normal"), ("status", "mode_select"), ("status", "mode_unset"),
+            ("status", "progress_normal"), ("status", "progress_error"),
+        ):
+            style = cfg[section][key]
+            ratio = contrast_ratio(style["fg"], style["bg"])
+            assert ratio >= 4.5, (mode, section, key, style, round(ratio, 2))
 
 
 # ── Claude Code ─────────────────────────────────────────────

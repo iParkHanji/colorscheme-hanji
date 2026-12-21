@@ -17,3 +17,12 @@ def test_nvim_compile_cache_follows_options(tmp_path):
                        cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr
     assert "PASS compile-cache" in r.stdout
+
+
+def test_nvim_highlight_groups_meet_wcag_aa():
+    if not shutil.which("nvim"):
+        pytest.skip("nvim not installed")
+    r = subprocess.run(["nvim", "--headless", "--clean", "-l", "nvim-hanji/tests/contrast.lua"],
+                       cwd=ROOT, capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    assert "PASS contrast" in r.stdout
