@@ -1,0 +1,177 @@
+{
+  "locale": "ko",
+  "cjk": {
+    "wordBreak": "keep-all",
+    "lineBreak": "basic",
+    "punctuationWidth": "fullwidth",
+    "compressAdjacent": false,
+    "trimLineStart": false
+  },
+  "colorPalette": [
+    { "id": "page", "name": "hanjiPage", "value": { "hex": "#F3EDDF", "model": "hex" } },
+    { "id": "surface", "name": "hanjiSurface", "value": { "hex": "#EAE2D2", "model": "hex" } },
+    { "id": "card", "name": "hanjiCard", "value": { "hex": "#E5E1D6", "model": "hex" } },
+    { "id": "rule", "name": "hanjiRule", "value": { "hex": "#D6D2C6", "model": "hex" } },
+    { "id": "ink", "name": "hanjiInk", "value": { "hex": "#1B1916", "model": "hex" } },
+    { "id": "subtle", "name": "hanjiInkSubtle", "value": { "hex": "#5C5852", "model": "hex" } },
+    { "id": "comment", "name": "hanjiCommentOnSurface", "value": { "hex": "#5C5852", "model": "hex" } },
+    { "id": "blue", "name": "hanjiBlue", "value": { "hex": "#23438E", "model": "hex" } },
+    { "id": "cyan", "name": "hanjiCyanOnSurface", "value": { "hex": "#236068", "model": "hex" } },
+    { "id": "green", "name": "hanjiGreenOnSurface", "value": { "hex": "#246C29", "model": "hex" } },
+    { "id": "orange", "name": "hanjiOrangeOnSurface", "value": { "hex": "#7A4E02", "model": "hex" } },
+    { "id": "red", "name": "hanjiRedOnSurface", "value": { "hex": "#C4181F", "model": "hex" } },
+    { "id": "main-color", "name": "hanjiBlue (defaults)", "value": { "hex": "#23438E", "model": "hex" } }
+  ],
+  "page": {
+    "sizePreset": "a4",
+    "dpi": 150,
+    "backgroundColor": { "hex": "#F3EDDF", "model": "hex", "paletteId": "page" },
+    "margins": {
+      "top": { "value": 24, "unit": "mm" },
+      "bottom": { "value": 24, "unit": "mm" },
+      "left": { "value": 22, "unit": "mm" },
+      "right": { "value": 22, "unit": "mm" }
+    }
+  },
+  "layout": {
+    "layoutType": "single"
+  },
+  "bodyText": {
+    "fontFamily": "Noto Serif KR",
+    "fontSize": { "value": 10.5, "unit": "pt" },
+    "lineHeight": { "value": 17.5, "unit": "pt" },
+    "color": { "hex": "#1B1916", "model": "hex", "paletteId": "ink" },
+    "boldColor": { "hex": "#1B1916", "model": "hex", "paletteId": "ink" },
+    "italicColor": { "hex": "#5C5852", "model": "hex", "paletteId": "subtle" },
+    "referenceColor": { "hex": "#23438E", "model": "hex", "paletteId": "blue" },
+    "textAlign": "justify",
+    "maxJustifyTracking": 30,
+    "avoidRunts": true
+  },
+  "headings": {
+    "fontFamily": "Noto Sans KR",
+    "fontWeight": 700,
+    "color": { "hex": "#23438E", "model": "hex", "paletteId": "blue" },
+    "levels": [
+      {
+        "level": 1,
+        "fontFamily": "Noto Sans KR",
+        "fontSize": { "value": 20, "unit": "pt" },
+        "marginBottom": { "value": 12, "unit": "pt" }
+      },
+      {
+        "level": 2,
+        "fontFamily": "Noto Sans KR",
+        "fontSize": { "value": 13, "unit": "pt" },
+        "marginTop": { "value": 18, "unit": "pt" },
+        "marginBottom": { "value": 6, "unit": "pt" }
+      },
+      {
+        "level": 3,
+        "fontFamily": "Noto Sans KR",
+        "fontSize": { "value": 11, "unit": "pt" },
+        "marginTop": { "value": 12, "unit": "pt" },
+        "marginBottom": { "value": 4, "unit": "pt" }
+      }
+    ]
+  },
+  "header": {
+    "elements": [
+      {
+        "kind": "text",
+        "id": "running-title",
+        "content": "{chapterTitle}",
+        "fontFamily": "Noto Sans KR",
+        "fontWeight": 500,
+        "fontSize": { "value": 8, "unit": "pt" },
+        "color": { "hex": "#5C5852", "model": "hex", "paletteId": "subtle" },
+        "align": "left",
+        "pages": "body",
+        "placement": {
+          "anchor": { "to": "page", "edge": "top-left" },
+          "offset": { "x": { "value": 22, "unit": "mm" }, "y": { "value": 12, "unit": "mm" } }
+        }
+      },
+      {
+        "kind": "rule",
+        "id": "header-rule",
+        "direction": "horizontal",
+        "thickness": { "value": 0.5, "unit": "pt" },
+        "color": { "hex": "#D6D2C6", "model": "hex", "paletteId": "rule" },
+        "pages": "body",
+        "placement": {
+          "anchor": { "to": "page", "edge": "top-left" },
+          "offset": { "x": { "value": 22, "unit": "mm" }, "y": { "value": 17, "unit": "mm" } },
+          "size": { "width": { "value": 166, "unit": "mm" } }
+        }
+      }
+    ]
+  },
+  "footer": {
+    "elements": [
+      {
+        "kind": "text",
+        "id": "folio",
+        "content": "{pageNumber}",
+        "fontFamily": "Noto Sans KR",
+        "fontWeight": 700,
+        "fontSize": { "value": 8.5, "unit": "pt" },
+        "color": { "hex": "#23438E", "model": "hex", "paletteId": "blue" },
+        "align": "center",
+        "placement": {
+          "anchor": { "to": "page", "edge": "bottom" },
+          "offset": { "x": { "value": 0, "unit": "mm" }, "y": { "value": -12, "unit": "mm" } }
+        }
+      }
+    ]
+  },
+  "codeStyle": {
+    "fontFamily": "JetBrains Mono",
+    "fontSize": { "value": 8.6, "unit": "pt" },
+    "lineHeight": { "value": 13, "unit": "pt" },
+    "color": { "hex": "#1B1916", "model": "hex", "paletteId": "ink" },
+    "background": { "hex": "#EAE2D2", "model": "hex", "paletteId": "surface" },
+    "padding": {
+      "top": { "value": 3.5, "unit": "mm" },
+      "right": { "value": 4.5, "unit": "mm" },
+      "bottom": { "value": 3.5, "unit": "mm" },
+      "left": { "value": 4.5, "unit": "mm" }
+    },
+    "marginTop": { "value": 4, "unit": "mm" },
+    "marginBottom": { "value": 4, "unit": "mm" },
+    "inline": {
+      "fontSize": { "value": 0.88, "unit": "em" }
+    },
+    "tokens": {
+      "keyword": { "color": { "hex": "#23438E", "model": "hex", "paletteId": "blue" }, "bold": true },
+      "function": { "color": { "hex": "#236068", "model": "hex", "paletteId": "cyan" } },
+      "string": { "color": { "hex": "#246C29", "model": "hex", "paletteId": "green" } },
+      "number": { "color": { "hex": "#7A4E02", "model": "hex", "paletteId": "orange" } },
+      "comment": { "color": { "hex": "#5C5852", "model": "hex", "paletteId": "comment" }, "italic": true },
+      "type": { "color": { "hex": "#236068", "model": "hex", "paletteId": "cyan" } },
+      "operator": { "color": { "hex": "#C4181F", "model": "hex", "paletteId": "red" } }
+    }
+  },
+  "chipStyles": [
+    {
+      "id": "key",
+      "fontFamily": "JetBrains Mono",
+      "fontSize": { "value": 8, "unit": "pt" },
+      "bold": true,
+      "color": { "hex": "#1B1916", "model": "hex", "paletteId": "ink" },
+      "background": { "hex": "#E5E1D6", "model": "hex", "paletteId": "card" },
+      "borderColor": { "hex": "#D6D2C6", "model": "hex", "paletteId": "rule" },
+      "borderWidth": { "value": 0.6, "unit": "pt" },
+      "borderRadius": { "value": 1.6, "unit": "pt" },
+      "paddingX": { "value": 0.4, "unit": "em" },
+      "paddingY": { "value": 0.12, "unit": "em" },
+      "gap": { "value": 0.25, "unit": "em" }
+    }
+  ],
+  "htmlViewer": {
+    "overrides": {
+      "header": { "elements": [] },
+      "footer": { "elements": [] }
+    }
+  }
+}
